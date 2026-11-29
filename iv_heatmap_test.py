@@ -34,7 +34,7 @@ heatmap = ax.imshow(iv_heatmap_data, aspect="auto", origin="lower", cmap="RdYlGn
 
 ax.contour(np.arange(len(iv_heatmap_data.columns)), np.arange(len(iv_heatmap_data.index)), iv_heatmap_data.values, levels=[0], colors="white", linewidths= 3)
 
-# DISPLAY VALUES INSIDE EACH CELL
+#display values inside each cells 
 for row in range(len(iv_heatmap_data.index)):
     for column in range(len(iv_heatmap_data.columns)):
 
@@ -42,70 +42,56 @@ for row in range(len(iv_heatmap_data.index)):
 
         text_color = "white" if abs(value) > spread_limit * 0.55 else "black"
 
-        ax.text(
-            column,
-            row,
-            f"{value:.1f}",
-            ha="center",
-            va="center",
-            fontsize=8,
-            color=text_color,
-            fontweight="bold"
-        )
+        ax.text(column, row, f"{value:.1f}", ha="center", va="center", fontsize=8, color=text_color, fontweight="bold")
 
-# COLORBAR
 colorbar = fig.colorbar(heatmap, ax=ax, pad=0.03)
 
-colorbar.set_label(
-    "PUT - CALL IV Spread (Percentage Points)",
-    color="white",
-    fontsize=11
-)
+colorbar.set_label("PUT - CALL IV Spread (Percentage Points)", color="white", fontsize=11)
 
 colorbar.ax.yaxis.set_tick_params(color="white")
 plt.setp(colorbar.ax.get_yticklabels(), color="white")
 
-# AXIS LABELS
 ax.set_xlabel("Strike Price ($)", color="white", fontsize=12, labelpad=15)
 ax.set_ylabel("Days to Expiration", color="white", fontsize=12, labelpad=15)
 
-# TITLE
-ax.set_title(
-    "CALL-PUT IMPLIED VOLATILITY SPREAD",
-    color="white",
-    fontsize=16,
-    fontweight="bold",
-    pad=20
-)
+ax.set_title("CALL-PUT IMPLIED VOLATILITY SPREAD", color="white", fontsize=16, fontweight="bold", pad=20)
 
-# X-AXIS
+#x axis
 ax.set_xticks(range(len(iv_heatmap_data.columns)))
-ax.set_xticklabels(
-    iv_heatmap_data.columns,
-    rotation=45,
-    ha="right",
-    color="white"
-)
+ax.set_xticklabels(iv_heatmap_data.columns, rotation=45, ha="right", color="white")
 
-# Y-AXIS
+#y axis
 ax.set_yticks(range(len(iv_heatmap_data.index)))
-ax.set_yticklabels(
-    iv_heatmap_data.index,
-    color="white"
-)
+ax.set_yticklabels(iv_heatmap_data.index, color="white")
 
-# TICKS & BORDERS
 ax.tick_params(colors="white")
 
 for spine in ax.spines.values():
     spine.set_color("#3a4252")
 
-# LAYOUT FIX
-fig.subplots_adjust(
-    left=0.12,
-    right=0.85,
-    bottom=0.24,
-    top=0.88
-)
-
+fig.subplots_adjust(left=0.12, right=0.85, bottom=0.24, top=0.88)
 plt.show()
+
+
+#i forgot to do things to do so tomorro wi will larp something up 
+print(67)
+print("i forgot to do things to do so tomorro wi will larp something up ")
+print(5*4*3)
+
+#CCC '18 J1 - Telemarketer or not?
+a = input()
+b = input()
+c = input()
+d = input()
+
+count = 0 
+if a == "9" or a == "8":
+    count += 1
+if d == "9" or d == "8":
+    count += 1
+if b == c:
+    count += 1
+if count == 3:
+    print("ignore")
+else:
+    print("answer")
