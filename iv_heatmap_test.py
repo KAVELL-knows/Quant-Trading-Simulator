@@ -72,26 +72,22 @@ for spine in ax.spines.values():
 fig.subplots_adjust(left=0.12, right=0.85, bottom=0.24, top=0.88)
 plt.show()
 
+#AVERAGE IV SPREAD BY EXPIRATION
+average_iv_spread = iv_spread_data.groupby("Days to Expiration")["IV Spread (%)"].mean()
+average_iv_spread = average_iv_spread.sort_values(ascending=False)
 
-#i forgot to do things to do so tomorro wi will larp something up 
-print(67)
-print("i forgot to do things to do so tomorro wi will larp something up ")
-print(5*4*3)
+print("\nAVERAGE IV SPREAD BY EXPIRATION")
+print(average_iv_spread)
 
-#CCC '18 J1 - Telemarketer or not?
-a = input()
-b = input()
-c = input()
-d = input()
+# AVERAGE IV SPREAD BAR CHART
 
-count = 0 
-if a == "9" or a == "8":
-    count += 1
-if d == "9" or d == "8":
-    count += 1
-if b == c:
-    count += 1
-if count == 3:
-    print("ignore")
-else:
-    print("answer")
+fig, ax = plt.subplots(figsize=(10, 6))
+ax.bar(average_iv_spread.index.astype(str), average_iv_spread.values)
+
+ax.set_xlabel("Days to Expiration")
+ax.set_ylabel("Average IV Spread (%)")
+ax.set_title("Average Put-Call IV Spread by Expiration")
+
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
