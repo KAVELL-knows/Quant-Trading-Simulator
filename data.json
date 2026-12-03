@@ -365,5 +365,24 @@
         ],
         "User Name": "javaughn",
         "Encrytion code": "RG152WU0WNVUJQQ01FY61H6ZJW"
+    },
+    "VANDIKA DOON": {
+        "Starting Balance": 10000000000.0,
+        "Current Cash": 9999962049.999237,
+        "Portfolio Value": 37950.00076293945,
+        "Total Equity": 10000000000.0,
+        "Current Holdings": {
+            "RBLX": 1000.0
+        },
+        "Trade History": [
+            [
+                "Buy",
+                "RBLX",
+                1000.0,
+                37950.00076293945
+            ]
+        ],
+        "User Name": "VANDIKA DOON",
+        "Encrytion code": "OAGHYH"
     }
 }
