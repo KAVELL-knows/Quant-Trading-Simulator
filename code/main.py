@@ -14,6 +14,7 @@ import sys
 from trends import data_collected
 from My_Account import my_account
 from Market_Place_and_Calculations import market_place_and_calculations
+from portfolio import name
 
 
 create_account()

@@ -56,7 +56,7 @@ def create_account():
 
         while True:
             try:
-                starting_balance = float(input("Enter the starting balance: "))
+                starting_balance = float(input("Enter the starting balance: $"))
 
                 if starting_balance < 0:
                     print("Please enter a positive number.")
@@ -70,21 +70,34 @@ def create_account():
         print(f"Account created for {name}.")
         current_cash = starting_balance
         save_history()
+      
     elif option == "2":
+        try:
+            with open("data.json", "r") as file:
+                data = json.load(file)
+        except FileNotFoundError:
+            print("No accounts found. Please create an account first.")
+            return
+
         while True:
             print("Log into your account.")
             login_name = input("Please enter your name: ")
             new_password = input("Please enter your password: ")
             login_key = input("Please enter your login key: ")
+
+            if login_name not in data:
+                print("Account not found.")
+                continue
+
             new_encrypted = new_encrypt_password(new_password, login_key)
-            if new_encrypted ==  encrypt_vrbl and login_name == name:
+
+            if new_encrypted == data[login_name]["Encrytion code"]:
                 load_history(login_name)
                 print("Account logged in successfully.")
                 break
             else:
-                print("Invalid password. Please try again.")
-                return create_account()
-                
+                print("Invalid password or login key. Please try again.")
+              
     elif option == "3":
         print("You have exited!")
         sys.exit()

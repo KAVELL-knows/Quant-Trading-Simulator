@@ -384,5 +384,15 @@
         ],
         "User Name": "VANDIKA DOON",
         "Encrytion code": "OAGHYH"
+    },
+    "Kavs": {
+        "Starting Balance": 1000000000.0,
+        "Current Cash": 1000000000.0,
+        "Portfolio Value": 0.0,
+        "Total Equity": 0.0,
+        "Current Holdings": {},
+        "Trade History": [],
+        "User Name": "Kavs",
+        "Encrytion code": "A2Q"
     }
 }

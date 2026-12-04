@@ -13,7 +13,6 @@ def my_account():
         option = input("Please select your preferred option:")
         if option == "1":
             display_portfolio()
-            print(f"Python version: {sys.version}")
         elif option == "2":
             change_password()
         elif option == "3":
