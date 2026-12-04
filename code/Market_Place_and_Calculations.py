@@ -1,5 +1,8 @@
 #this is market place and its calculations
 
+from os import name
+
+from black_scholes import branch_blackscholes
 from market import stocks
 from portfolio import update_balance, update_stock, update_trade_history, save_history
 from market import stock_price  
@@ -11,7 +14,7 @@ from Technical_Analysis import technical_analysis
 
 
 def buy_stock():
-        print("What stock do you want to buy?")
+        print(f"What stock do you want to buy {name}?")
         stock = input("Enter the stock symbol: ").upper().strip()
         if stock in stocks:
             print(f"{stock}: ${stocks[stock]:.2f}")
@@ -25,15 +28,15 @@ def buy_stock():
             print("How many shares do you want to buy?")
             print(f"1 share is costs ${stocks[stock]:.2f}")
 
-            shares = float(input("Enter the number of shares you want to buy: "))
+            shares = float(input(f"Enter the number of shares you want to buy {name}: "))
             if shares <= 0:
                 print("Please enter a positive number of shares.")
                 while shares <= 0:
-                    shares = float(input("Enter the number of shares you want to buy: "))
+                    shares = float(input(f"Enter the number of shares you want to buy {name}: "))
             from portfolio import current_cash
             total_cost = shares * stocks[stock]
             if total_cost > current_cash:
-                print("You do not have enough money.")
+                print("You do not have enough money. womp womp :(")
                 return
             print(f"you have brought {shares} shares of {stock} at ${stocks[stock]:.2f} per share.")
             print(f"The cost of {shares} shares is ${total_cost:.2f}")
@@ -44,24 +47,24 @@ def buy_stock():
             save_history()
 
 def sell_stock():
-        print("What stock do you want to sell?")
+        print(f"What stock do you want to sell {name}?")
         stock = input("Enter the stock symbol: ").upper().strip()
         if stock in stocks:
             print(f"{stock}: ${stocks[stock]:.2f}")
         else:
             print("404 error stock not found. Please enter a valid stock symbol.")
             while stock not in stocks:
-                print("Select a different stock to purchase?")
+                print(f"Select a different stock to purchase {name}?")
                 stock = input("Enter the stock symbol: ").upper().strip()
         if stock in stocks:
             print(f"{stock}: ${stocks[stock]:.2f}")
-            print("How many shares do you want to sell?")
+            print(f"How many shares do you want to sell {name}?")
             print(f"1 share is worth ${stocks[stock]:.2f}")
-            shares = float(input("Enter the number of shares you want to sell: "))
+            shares = float(input(f"Enter the number of shares you want to sell {name}: "))
             if shares <= 0:
                 print("Please enter a positive number of shares.")
                 while shares <= 0:
-                    shares = float(input("Enter the number of shares you want to sell: "))
+                    shares = float(input(f"Enter the number of shares you want to sell {name}: "))
             from portfolio import current_stock
             if stock not in current_stock:
                 print("You do not own this stock.")
@@ -106,7 +109,8 @@ def market_place_and_calculations():
         print("4. Short Stock")
         print("5. See next day stock prices")
         print("6. Perform a Technical Analysis")
-        print("7. Return to Main Menu")
+        print("7. RCC Blackscholes Pricing model")
+        print("8. Return to Main Menu")
         option = input("Please select your preferred option:")
         if option == "1":
             stock_price()
@@ -121,6 +125,8 @@ def market_place_and_calculations():
         elif option == "6":
             technical_analysis_menu()
         elif option == "7":
+            branch_blackscholes()
+        elif option == "8":
             return
         else:
             print("Invalid option. Please select a valid option.")

@@ -3560,3 +3560,174 @@ DAY 138
 25/11/2026
 
 Today I want to start plotting the actual heat map.
+
+fig, ax = plt.subplots(figsize=(15, 9))
+fig — the overall figure (the entire canvas/window).
+ax — the axes where you actually draw your heatmap.
+and the map itself is 15 inces wide and 9 inches tall 
+
+heatmap = ax.imshow(iv_heatmap_data, aspect="auto", origin="lower", cmap="RdYlGn", interpolation="nearest", vmin=-spread_limit, vmax=spread_limit)
+
+
+imshow() stands for image show.
+
+It takes the 2D matrix (iv_heatmap_data) and displays it as an image, where each matrix value becomes a coloured cell.
+
+For example, a matrix like:
+	       Strike 100	     Strike 110	       Strike 120
+7 days	     -0.04	            0.02	         -0.08
+30 days	      0.05	           -0.12	          0.03
+90 days	      0.01	            0.07	          0.06
+
+is converted into a grid of coloured squares. Each square represents an IV spread at that strike and expiration.
+
+aspect="auto"
+"auto" lets Matplotlib stretch the cells to fill the available plotting area.
+
+origin="lower"
+"lower" means the first row is displayed at the bottom.
+"upper" means the first row is displayed at the top.
+
+cmap="RdYlGn"
+RdYlGn stands for:
+- Rd = Red
+- Yl = Yellow
+- Gn = Green
+
+interpolation="nearest"
+"nearest" means each cell keeps its assigned colour, rather than blending colours together to create a smoother image.
+
+vmin=-spread_limit
+This sets the minimum value of the colour scale.
+
+ax.contour(np.arange(len(iv_heatmap_data.columns)), np.arange(len(iv_heatmap_data.index)), iv_heatmap_data.values, levels=[0], colors="white", linewidths=)
+
+ax.contour()
+contour() creates contour lines from numerical data.
+Think of a topographic map: a contour line connects locations with the same elevation. 
+
+np.arange(len(iv_heatmap_data.columns))
+this creates the X-coordinate positions for the heatmap's columns
+
+Let us say that the heatmap has 13 strike-price columns.
+len(iv_heatmap_data.columns) would produce 13
+
+Since that would be [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+I did the same for the expiration date.
+
+iv_heatmap_data.values
+This extracts the actual numerical values from your Pandas DataFrame as a NumPy array.
+
+levels=[0]
+levels tells Matplotlib which numerical values you want contour lines drawn for.
+
+DAY 139
+26/11/2026
+
+colorbar.set_label("PUT - CALL IV Spread (Percentage Points)", color="white",fontsize=11)
+
+this add a label to the colour bar, where the colour is set white and the size is 11 
+
+I did the same with the x axis and the y axis 
+
+pad=20 — adds space between the title and the plot.
+
+DAY 140
+27/11/2026
+
+ax.set_xticklabels(iv_heatmap_data.columns, rotation=45, ha="right", color="white")
+iv_heatmap_data.columns — supplies the actual strike prices for the labels.
+rotation=45 — rotates the labels 45 degrees so they don't overlap as easily.
+ha="right" — horizontal alignment, meaning the right side of each label is aligned with its tick position.
+color="white" — makes the strike price labels white.
+
+i did the same with the y axis
+
+for the intervals on the y axes 
+ax.tick_params(colors="white")
+
+for spine in ax.spines.values():
+    spine.set_color("#3a4252")
+
+How does spines work
+
+The spines are the borders around the plotting area.
+
+Typically, a Matplotlib plot has four spines:
+- Top
+- Bottom
+- Left
+- Right
+
+fig.subplots_adjust(left=0.12, right=0.85, bottom=0.24, top=0.88)
+subplots_adjust() controls the boundaries of the plotting area within the figure.
+
+DAY 141
+28/11/2026
+Today, what I am going to do is group the data, calculated averages, ranked them, and visualized the rankings
+
+
+fig, ax = plt.subplots(figsize=(10, 6))
+
+ax.bar(average_iv_spread.index.astype(str), average_iv_spread.values)
+
+.index - retrieves the index of the Series, which in our case is the expiration days.
+
+For example:
+365, 60, 180, 30, 90, 14, 7
+
+.astype(str)  - converts the index values into strings (text).
+
+For example, the integer 365 becomes "365".
+We do this because we want expiration dates to be treated as distinct category labels on the x-axis, not as continuous numerical positions.
+
+plt.xticks(rotation=45) 
+Our expiration labels (7, 14, 30, 60, 90, 180, 365) are displayed along the bottom.
+rotation=45 rotates them 45 degrees so they don't overlap and are easier to read.
+
+That concludes the majority of the finance aspect of the quant trading simulator. From next day I want to move on improve the login and i want to get more into the software aspect and data stuctures. 
+
+
+DAY 142
+29/11/2026
+
+The problem I currently have with the saving account is that when the program shuts off it clears the memory.
+
+The problem was that encrypt_vrbl and name are global variables that initially start empty when the program launches.
+
+the data is stored in data.json
+
+i removed this if new_encrypted == encrypt_vrbl and login_name == name:
+
+and changed it to if new_encrypted == data[login_name]["Encrytion code"]:
+
+DAY 143
+30/11/2026
+
+I want to get more hands on with the project and work on the software aspect of it. 
+
+I started by test running the code and I want to make a few changes:
+1. I want to put in a $ when you are selecting how much money is in the account balance. 
+2. When I click display the portfolio, the python version shows up and that I dont like so I am removing that 
+3. so i went ahead and imported the name from portfolio.py 
+
+
+DAY 144
+1/12/2026
+I want to introduce the section where we can do to technical anlysis and backtest. 
+I saw this showing up when i ran the code as well Welcome to the stock market simulator, <built-in function name>!
+
+so i went ahead and imported the name from portfolio.py
+
+I want the overal project to appear more person as well so I went around trying to squeeze in the name variable as much as possible. For example What stock would you like the buy beame What stock would you like to buy name. 
+
+DAY 145
+02/12/2026
+
+Today I implemented the branch of the black scholes where from the market section under the technical analysis.
+
+I also created another function this is the show the 5 parameters of the black scholes model as well as define the greeks for a person who might not know about it.
+
+I had to create a function and introduce the a while loop where the person would select the number which is the option that they want to choose so they can view the assumption, the main uses as well as the definition and the calculation. 
+
+Right now I am currently getting an issue where if i try to run the code I am getting an issue. For examples when I type 1 the code itself is giving an error so tomorrow I will have a better look at it and try to see what is wrong with it. 
