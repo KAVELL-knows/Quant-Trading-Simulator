@@ -404,5 +404,35 @@
         "Trade History": [],
         "User Name": "Dave",
         "Encrytion code": "I269585"
+    },
+    "Wang": {
+        "Starting Balance": 1234567890.0,
+        "Current Cash": 1234567890.0,
+        "Portfolio Value": 0.0,
+        "Total Equity": 0.0,
+        "Current Holdings": {},
+        "Trade History": [],
+        "User Name": "Wang",
+        "Encrytion code": "S21R"
+    },
+    "w": {
+        "Starting Balance": 1.2222222222222222e+16,
+        "Current Cash": 1.2222222222222222e+16,
+        "Portfolio Value": 0.0,
+        "Total Equity": 0.0,
+        "Current Holdings": {},
+        "Trade History": [],
+        "User Name": "w",
+        "Encrytion code": "H"
+    },
+    "q": {
+        "Starting Balance": 10000000000000.0,
+        "Current Cash": 10000000000000.0,
+        "Portfolio Value": 0.0,
+        "Total Equity": 0.0,
+        "Current Holdings": {},
+        "Trade History": [],
+        "User Name": "q",
+        "Encrytion code": "6"
     }
 }

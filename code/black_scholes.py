@@ -5,51 +5,41 @@ from os import name
 
 global black_scholes_assumptions
 global black_scholes_main_uses
-global branch_blackscholes
-
-def branch_blackscholes():
-    while True:
-        print("Welcome to the Black Scoles Model")
-        print("1. What are the Assumptions of the Black Scholes Model?")
-        print("2. What are the Main uses of the Black Scholes Model?")
-        print("3. What are the parameters and the greeks?")
-        print("4. Calculation utilizing the Black Scholes Model")
-        print("5. Return to the Main Menu")
-        option = input(f"Please select your preferred option {name}:")
-        if option == "1":
-            black_scholes_assumptions()
-        elif option == "2":
-            black_scholes_main_uses()
-        elif option == "3":
-            parameters_for_blackscholes()
-        elif option == "3":
-            use_the_black_scholes()
-        elif option == "5":
-            return
-        else:
-            print("Invalid option. Please select a valid option.")
-
-
-branch_blackscholes()
 
 
 def black_scholes_assumptions():
+    print("=" * 125)    
     print("Below are the Assumptions of the Black Scholes listed")
+    print("=" * 125)    
     print("1. European exercise style: Options can only be exercised on the exact expiration date, not before.")
     print("2. Constant volatility and interest rates: Volatility and the risk-free rate remain steady over the life of the option.")
     print("3. No dividends: The underlying stock does not pay out dividends during the option term (though modified versions adjust for this).")
     print("4. Frictionless market: There are no transaction costs or taxes, and buying/selling fractional shares is allowed.")
+    print("")
+    print("")
 
 
 def black_scholes_main_uses():
+    print("=" * 125)
     print("Below are the main uses of the Black ")
+    print("=" * 125)
     print("1. Fair value pricing: Traders use it to see if a market option is overvalued or undervalued.")
     print("2. Implied volatility: Traders reverse-engineer the formula using current market prices to find out what volatility the market expects.")
     print("3.  It helps calculate the Option Greeks (like Delta and Gamma) to manage hedging strategies.")
-
+    print("")
+    print("")
 
 def parameters_for_blackscholes():
+    print("=" * 125)
     print("The Black Scholes Model is based on 5 Parameters.")
+    print("=" * 125)
+    print("1. Spot Price - The current market price of the underlying asset (like a stock).")
+    print("2. Strike Price - The price at which the option holder can buy (call) or sell (put) the underlying asset.")
+    print("3. Time to Expiration - The time left until the option expires, usually expressed in years.")
+    print("4. Risk-Free Interest Rate - The theoretical return of an investment with zero risk, often based on government bonds.")
+    print("5. Volatility - A measure of how much the underlying asset's price fluctuates, often expressed as a percentage.")
+    print("")
+    print("")
 
 
 def use_the_black_scholes():
@@ -949,4 +939,33 @@ def use_the_black_scholes():
 
     plt.tight_layout(pad=3.0, h_pad=4.0, w_pad=3.0)
     plt.show()
-        
+
+
+
+def branch_blackscholes():
+    while True:
+        print("=" * 125)
+        print(f"Welcome to the Black Scholes Model {name}!")
+        print("=" * 125)
+        print("1. What are the Assumptions of the Black Scholes Model?")
+        print("2. What are the Main uses of the Black Scholes Model?")
+        print("3. What are the parameters and the greeks?")
+        print("4. Calculation utilizing the Black Scholes Model")
+        print("5. Return to the Main Menu")
+        option = input(f"Please select your preferred option {name}:")
+        print("")
+        print("")
+        if option == "1":
+            black_scholes_assumptions()
+        elif option == "2":
+            black_scholes_main_uses()
+        elif option == "3":
+            parameters_for_blackscholes()
+        elif option == "4":
+            use_the_black_scholes()
+        elif option == "5":
+            return
+        else:
+            print("Invalid option. Please select a valid option.")
+
+
