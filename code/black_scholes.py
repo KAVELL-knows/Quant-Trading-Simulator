@@ -2,6 +2,8 @@
 import math
 import matplotlib.pyplot as plt
 from os import name
+import sympy as sp
+
 
 global black_scholes_assumptions
 global black_scholes_main_uses
@@ -40,6 +42,55 @@ def parameters_for_blackscholes():
     print("5. Volatility - A measure of how much the underlying asset's price fluctuates, often expressed as a percentage.")
     print("")
     print("")
+
+def black_scholes_formula():
+    print("=" * 125)
+    print("The Black Scholes Formula is as follows:")
+    print("=" * 125)
+    print("Call Option Price (C) = S*N(d1) - K*e^(-rT)*N(d2)")
+    print("Put Option Price (P) = K*e^(-rT)*N(-d2) - S*N(-d1)")
+    print("")
+    print("Where:")
+    print("S = Current stock price")
+    print("K = Strike price of the option")
+    print("T = Time to expiration in years")
+    print("r = Risk-free interest rate (as a decimal)")
+    print("N() = Cumulative distribution function of the standard normal distribution")
+    print("")
+    print("d1 = [ln(S/K) + (r + σ²/2) * T] / (σ * √T)")
+    print("d2 = d1 - σ * √T")
+    print("")
+    print("σ = Volatility of the stock's returns (as a decimal)")
+    print("")
+
+def black_scholes_formula_matplotlib():
+    global S, K, T, r, sigma, d1, d2, call_option, put_option, latex_call_option, latex_put_option
+    
+    S, K, T, r, d1, d2 = sp.symbols('S K T r d1 d2')
+    sigma = sp.symbols('σ')
+    N = sp.Function('N')
+
+    call_option = S * N(d1) - K * sp.exp(-r * T) * N(d2)
+    put_option = K * sp.exp(-r * T) * N(-d2) - S * N(-d1)
+    
+    latex_call_option = sp.latex(call_option) 
+    latex_put_option = sp.latex(put_option)
+
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+
+    # Main Title
+    ax.text(0.5, 0.90, "Black-Scholes Formula", fontsize=25, fontweight="bold", ha="center", va="center")
+
+    ax.text(0.5, 0.68, "Call Option Price:", fontsize=20, color="navy", ha="center", va="center")
+    ax.text(0.5, 0.52, f"$C = {latex_call_option}$", fontsize=20, ha="center", va="center")
+    
+    ax.text(0.5, 0.30, "Put Option Price:", fontsize=20, color="crimson", ha="center", va="center")
+    ax.text(0.5, 0.14, f"$P = {latex_put_option}$", fontsize=20, ha="center", va="center")
+
+    ax.axis("off")
+    plt.tight_layout()
+    plt.show()
+
 
 
 def use_the_black_scholes():
@@ -950,8 +1001,10 @@ def branch_blackscholes():
         print("1. What are the Assumptions of the Black Scholes Model?")
         print("2. What are the Main uses of the Black Scholes Model?")
         print("3. What are the parameters and the greeks?")
-        print("4. Calculation utilizing the Black Scholes Model")
-        print("5. Return to the Main Menu")
+        print("4. What are the greeks and sensitivity analysis?")   
+        print("5. View the Black Scholes Formulae?")
+        print("6. Calculation utilizing the Black Scholes Model")
+        print("7. Return to the Main Menu")
         option = input(f"Please select your preferred option {name}:")
         print("")
         print("")
@@ -962,10 +1015,18 @@ def branch_blackscholes():
         elif option == "3":
             parameters_for_blackscholes()
         elif option == "4":
-            use_the_black_scholes()
+            print("Greeks and Sensitivity Analysis")
         elif option == "5":
+            black_scholes_formula()
+            black_scholes_formula_matplotlib()
+        elif option == "6":
+            use_the_black_scholes()
+        elif option == "7":
             return
         else:
             print("Invalid option. Please select a valid option.")
 
 
+
+
+branch_blackscholes()
