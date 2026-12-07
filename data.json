@@ -434,5 +434,43 @@
         "Trade History": [],
         "User Name": "q",
         "Encrytion code": "6"
+    },
+    "Kavel Lalla": {
+        "Starting Balance": 10000000000000.0,
+        "Current Cash": 9999999950176.0,
+        "Portfolio Value": 49823.9990234375,
+        "Total Equity": 10000000000000.0,
+        "Current Holdings": {
+            "SPOT": 100.0
+        },
+        "Trade History": [
+            [
+                "Buy",
+                "SPOT",
+                100.0,
+                49823.9990234375
+            ]
+        ],
+        "User Name": "Kavel Lalla",
+        "Encrytion code": "L22R"
+    },
+    "Kavel L": {
+        "Starting Balance": 1000000.0,
+        "Current Cash": 880440.0024414062,
+        "Portfolio Value": 119559.99755859376,
+        "Total Equity": 1000000.0,
+        "Current Holdings": {
+            "LULU": 1000.0
+        },
+        "Trade History": [
+            [
+                "Buy",
+                "LULU",
+                1000.0,
+                119559.99755859376
+            ]
+        ],
+        "User Name": "Kavel L",
+        "Encrytion code": "GO7P"
     }
 }
