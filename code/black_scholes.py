@@ -43,7 +43,8 @@ def parameters_for_blackscholes():
     print("")
     print("")
 
-def black_scholes_formula():
+
+def call_put_formula():
     print("=" * 125)
     print("The Black Scholes Formula is as follows:")
     print("=" * 125)
@@ -63,7 +64,7 @@ def black_scholes_formula():
     print("σ = Volatility of the stock's returns (as a decimal)")
     print("")
 
-def black_scholes_formula_matplotlib():
+def call_put_matplotlib():
     global S, K, T, r, sigma, d1, d2, call_option, put_option, latex_call_option, latex_put_option
     
     S, K, T, r, d1, d2 = sp.symbols('S K T r d1 d2')
@@ -991,6 +992,75 @@ def use_the_black_scholes():
     plt.tight_layout(pad=3.0, h_pad=4.0, w_pad=3.0)
     plt.show()
 
+def d1_d2_formula():
+     print("=" * 125)
+     print("The Formula for d1 and d2 are as follows:")
+     print("=" * 125)   
+     print("Asset Distribution Adjuster (d1) ")
+     print("d1 = [ln(S/K) + (r + σ²/2) * T] / (σ * √T)")
+     print("")
+     print("Probability of Exercise (d2) ")
+     print("d2 = d1 - σ * √T")
+     print("")
+     print("Where:")
+     print("σ = Volatility of the stock's returns (as a decimal)")
+     print("S = Current stock price")
+     print("K = Strike price of the option")
+     print("T = Time to expiration in years")
+     print("r = Risk-free interest rate (as a decimal)")
+     print("")
+
+def d1_d2_matplotlib():
+    global S, K, T, r, sigma, d1, d2, call_option, put_option, latex_call_option, latex_put_option
+    
+    S, K, T, r, d1, d2 = sp.symbols('S K T r d1 d2')
+    sigma = sp.symbols('σ')
+    d1 = (sp.ln(S / K) + (r + sigma**2 / 2) * T) / (sigma * sp.sqrt(T))
+    d2 = (d1 - sigma * sp.sqrt(T))
+    
+    latex_d1 = sp.latex(d1) 
+    latex_d2 = sp.latex(d2)
+
+    fig, ax = plt.subplots(figsize=(9, 4.5))
+
+    # Main Title
+    ax.text(0.5, 0.90, "d1 and d2 Formulae", fontsize=25, fontweight="bold", ha="center", va="center")
+
+    ax.text(0.5, 0.68, "Asset Distribution Adjuster (d1) ", fontsize=20, color="lime", ha="center", va="center")
+    ax.text(0.5, 0.52, f"$C = {latex_d1}$", fontsize=20, ha="center", va="center")
+    
+    ax.text(0.5, 0.30, "Put Option Price:", fontsize=20, color="gold", ha="center", va="center")
+    ax.text(0.5, 0.14, f"$P = {latex_d2}$", fontsize=20, ha="center", va="center")
+
+    ax.axis("off")
+    plt.tight_layout()
+    plt.show()
+
+    
+def blackscholes_formula_branch():
+    while True:
+        print("=" * 125)
+        print("These are the Formulae which the Black Scholes Model is based on")
+        print("=" * 125)
+        print("1. Call and Put Option Price")
+        print("2. Asset Distribution Adjuster (d1) and Probability of Exercise (d2)")
+        print("3. Derivation of the Black Scholes Formula")
+        print("4. Return the Black Scholes Main Branch")
+        option_blackscholes = input(f"Please select your preferred option {name}:")
+        print("")
+        print("")
+        if option_blackscholes == "1":
+            call_put_formula()
+            call_put_matplotlib()
+        elif option_blackscholes == "2":
+            d1_d2_formula()
+            d1_d2_matplotlib()
+        elif option_blackscholes == "3":
+            print('to be done in the future')
+        elif option_blackscholes == "4":
+            return
+        else:
+            print("Invalid option. Please select a valid option.")
 
 
 def branch_blackscholes():
@@ -1017,8 +1087,7 @@ def branch_blackscholes():
         elif option == "4":
             print("Greeks and Sensitivity Analysis")
         elif option == "5":
-            black_scholes_formula()
-            black_scholes_formula_matplotlib()
+            blackscholes_formula_branch()
         elif option == "6":
             use_the_black_scholes()
         elif option == "7":
