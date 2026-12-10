@@ -3,6 +3,10 @@ import math
 import matplotlib.pyplot as plt
 from os import name
 import sympy as sp
+import colorama
+from colorama import Fore, Back, Style
+
+colorama.init(autoreset=True)
 
 
 global black_scholes_assumptions
@@ -11,7 +15,7 @@ global black_scholes_main_uses
 
 def black_scholes_assumptions():
     print("=" * 125)    
-    print("Below are the Assumptions of the Black Scholes listed")
+    print(Fore.BLUE + "Below are the Assumptions of the Black Scholes listed")
     print("=" * 125)    
     print("1. European exercise style: Options can only be exercised on the exact expiration date, not before.")
     print("2. Constant volatility and interest rates: Volatility and the risk-free rate remain steady over the life of the option.")
@@ -23,7 +27,7 @@ def black_scholes_assumptions():
 
 def black_scholes_main_uses():
     print("=" * 125)
-    print("Below are the main uses of the Black ")
+    print(Fore.BLUE + "Below are the main uses of the Black ")
     print("=" * 125)
     print("1. Fair value pricing: Traders use it to see if a market option is overvalued or undervalued.")
     print("2. Implied volatility: Traders reverse-engineer the formula using current market prices to find out what volatility the market expects.")
@@ -33,7 +37,7 @@ def black_scholes_main_uses():
 
 def parameters_for_blackscholes():
     print("=" * 125)
-    print("The Black Scholes Model is based on 5 Parameters.")
+    print(Fore.BLUE + "The Black Scholes Model is based on 5 Parameters.")
     print("=" * 125)
     print("1. Spot Price - The current market price of the underlying asset (like a stock).")
     print("2. Strike Price - The price at which the option holder can buy (call) or sell (put) the underlying asset.")
@@ -46,7 +50,7 @@ def parameters_for_blackscholes():
 
 def call_put_formula():
     print("=" * 125)
-    print("The Black Scholes Formula is as follows:")
+    print(Fore.BLUE + "The Black Scholes Formula is as follows:")
     print("=" * 125)
     print("Call Option Price (C) = S*N(d1) - K*e^(-rT)*N(d2)")
     print("Put Option Price (P) = K*e^(-rT)*N(-d2) - S*N(-d1)")
@@ -91,7 +95,6 @@ def call_put_matplotlib():
     ax.axis("off")
     plt.tight_layout()
     plt.show()
-
 
 
 def use_the_black_scholes():
@@ -242,7 +245,7 @@ def use_the_black_scholes():
     # Greeks Summary
     print("")
     print("=" * 51)
-    print("BLACK-SCHOLES GREEKS SUMMARY".center(51))
+    print(Fore.BLUE + "BLACK-SCHOLES GREEKS SUMMARY".center(51))
     print("=" * 51)
     print(f"{'Greek':<17}{'Call Option':>17}{'Put Option':>17}")
     print("-" * 51)
@@ -256,7 +259,7 @@ def use_the_black_scholes():
 
     #Option Price Sensitivity Simulator
     print("=" * 51)
-    print("STOCK PRICE SENSITIVITY SIMULATOR".center(51))
+    print(Fore.BLUE + "STOCK PRICE SENSITIVITY SIMULATOR".center(51))
     print("=" * 51)
     print("")
     starting_stock_price = float(input("Enter the starting stock price for sensitivity analysis: "))
@@ -398,7 +401,7 @@ def use_the_black_scholes():
 
     # Volatility Sensitivity Simulator
     print("=" * 51)
-    print("VOLATILITY SENSITIVITY SIMULATOR".center(51))
+    print(Fore.BLUE + "VOLATILITY SENSITIVITY SIMULATOR".center(51))
     print("=" * 51)
     print("")
 
@@ -545,7 +548,7 @@ def use_the_black_scholes():
 
     # Time-to-Expiration Sensitivity Simulator
     print("=" * 51)
-    print("TIME-TO-EXPIRATION SENSITIVITY SIMULATOR".center(51))
+    print(Fore.BLUE + "TIME-TO-EXPIRATION SENSITIVITY SIMULATOR".center(51))
     print("=" * 51)
     print("")
 
@@ -693,7 +696,7 @@ def use_the_black_scholes():
 
     # Risk-Free Rate Sensitivity Simulator
     print("=" * 51)
-    print("RISK-FREE RATE SENSITIVITY SIMULATOR".center(51))
+    print(Fore.BLUE + "RISK-FREE RATE SENSITIVITY SIMULATOR".center(51))
     print("=" * 51)
     print("")
 
@@ -844,7 +847,7 @@ def use_the_black_scholes():
 
     #Strike Price Sensitivity Simulator
     print("=" * 51)
-    print("STRIKE PRICE SENSITIVITY SIMULATOR".center(51))
+    print(Fore.BLUE + "STRIKE PRICE SENSITIVITY SIMULATOR".center(51))
     print("=" * 51)
     print("")
 
@@ -1036,11 +1039,170 @@ def d1_d2_matplotlib():
     plt.tight_layout()
     plt.show()
 
-    
+
+def delta_definition():
+        print("=" * 125)
+        print(Fore.BLUE + "Delta (Δ)")
+        print("=" * 125)
+        print("What does it measure?")
+        print("Delta measures how much an option's price changes for every $1 move in the underlying stock.")
+        print("")
+        print("Standard Sign (When Buying / Long):")
+        print("Call Option Sign : Positive (0 to +1.00)")
+        print("Put Option Sign  : Negative (-1.00 to 0)")
+        print("*Note: Selling (shorting) an option flips the sign (e.g., a short call is negative).*")
+        print("")
+        print("EXAMPLE FOR BUYING A CALL")
+        print("If a long call has a Delta of +0.60, a $1 stock increase raises the option price by roughly $0.60.")
+        print("")
+        print("EXAMPLE FOR BUYING A PUT")
+        print("If a long put has a Delta of -0.40, a $1 stock increase lowers the option price by roughly $0.40.")
+        print("")
+        print("FORMULAE")
+        print("Call Delta (Δc): = N(d1)")
+        print("Put Delta (Δp): = N(d1) - 1")
+
+
+def gamma_definition():
+        print("=" * 125)
+        print(Fore.BLUE + "Gamma (Γ)")
+        print("=" * 125)
+        print("What does it measure?")
+        print("Gamma measures how much an option's Delta changes for every $1 move in the underlying stock.")
+        print("")
+        print("Standard Sign (When Buying / Long):")
+        print("Call Option Sign : Positive")
+        print("Put Option Sign  : Positive")
+        print("Note: Your Delta moves in your favor regardless of which direction the stock moves.")
+        print("Gains accelerate as the price moves your way, and losses decelerate as the price moves against you.")
+        print("Selling (shorting) an option flips the sign, resulting in negative Gamma.")
+        print("")
+        print("EXAMPLE FOR BUYING A CALL")
+        print("If a long call has a Gamma of 0.05, a $1 stock increase raises its Delta by approximately 0.05.")
+        print("")
+        print("EXAMPLE FOR BUYING A PUT")
+        print("If a long put has a Gamma of 0.05, a $1 stock increase also raises its Delta by approximately 0.05.")
+        print("")
+        print("FORMULAE")
+        print("Call Gamma (Γc): = N'(d1) / (S * σ * √T)")
+        print("Put Gamma (Γp) : = N'(d1) / (S * σ * √T)")
+
+
+
+def theta_definition():
+        print("=" * 125)
+        print(Fore.BLUE + "Theta(Θ)")
+        print("=" * 125)
+        print("What does it measure?")
+        print("Theta(Θ) measures time decay — the dollar amount an option's price loses each day as it approaches expiration, assuming all other factors remain constant.")
+        print("")
+        print("Standard Sign (When Buying / Long):")
+        print("Call Option Sign : Usually Negative")
+        print("Put Option Sign  : Usually Negative")
+        print("Note: Negative Theta(Θ): Time is working against you. Every day that passes without a favorable move in the underlying stock reduces the value of your position.")
+        print("")
+        print("EXAMPLE FOR BUYING A CALL")
+        print("If a long call has a Theta of -0.05, its price decreases by approximately $0.05 per day as one day passes.")
+        print("")
+        print("EXAMPLE FOR BUYING A PUT")
+        print("If a long put has a Theta of -0.08, its price decreases by approximately $0.08 per day as one day passes.")
+        print("")
+        print("FORMULAE")
+        print("Call Theta (Θc): = -(S * N'(d1) * σ) / (2 * √T) - r * K * e^(-rT) * N(d2)")
+        print("Put Theta (Θp) : = -(S * N'(d1) * σ) / (2 * √T) + r * K * e^(-rT) * N(-d2)")
+
+
+def vega_definition():
+        print("=" * 125)
+        print(Fore.BLUE + "Vega (ν)")
+        print("=" * 125)
+        print("What does it measure?")
+        print("Vega measures how much an option's price changes for every 1 percentage point change in the implied volatility of the underlying stock.")
+        print("")
+        print("Standard Sign (When Buying / Long):")
+        print("Call Option Sign : Positive")
+        print("Put Option Sign  : Positive")
+        print("Positive Vega (+): Rising implied volatility helps you. ")
+        print("If the market expects bigger price swings, your option gains value even if the stock price doesn't move. Falling IV hurts you.")
+        print("Selling (shorting) an option flips the sign, resulting in negative Vega.")
+        print("")
+        print("EXAMPLE FOR BUYING A CALL")
+        print("If a long call has a Vega of 0.20, a 1 percentage point increase in implied volatility raises the option price by approximately $0.20.")
+        print("")
+        print("EXAMPLE FOR BUYING A PUT")
+        print("If a long put has a Vega of 0.15, a 1 percentage point increase in implied volatility raises the option price by approximately $0.15.")
+        print("")
+        print("FORMULAE")
+        print("Call Vega (νc): = S * √T * N'(d1)")
+        print("Put Vega (νp) : = S * √T * N'(d1)")
+
+
+def rho_definition():
+        print("=" * 125)
+        print(Fore.BLUE + "Rho (ρ)")
+        print("=" * 125)
+        print("What does it measure?")
+        print("Rho measures how much an option's price changes when the risk-free interest rate changes.")
+        print("It measures the sensitivity of an option's price to interest rate movements.")
+        print("")
+        print("Standard Sign (When Buying / Long):")
+        print("Call Option Sign : Positive")
+        print("Put Option Sign  : Negative")
+        print("Positive Rho (+): Rising interest rates help your position.")
+        print("As rates go up, your option gains value (or your short liability decreases). Falling rates hurt your position.")
+        print("")
+        print("EXAMPLE FOR BUYING A CALL")
+        print("If a long call has a Rho of +0.25, a 1 percentage point increase in interest rates")
+        print("raises the option price by approximately $0.25.")
+        print("")
+        print("EXAMPLE FOR BUYING A PUT")
+        print("If a long put has a Rho of -0.20, a 1 percentage point increase in interest rates")
+        print("lowers the option price by approximately $0.20.")
+        print("")
+        print("FORMULAE")
+        print("Call Rho (ρc): = K * T * e^(-rT) * N(d2)")
+        print("Put Rho (ρp) : = -K * T * e^(-rT) * N(-d2)")
+        print("")
+        print("Note: These formulae give Rho per 1.00 change in the interest rate.")
+        print("Divide the result by 100 to express Rho per 1 percentage point (1%).")
+
+
+def greeks_definition():
+    while True:
+        print("=" * 125)
+        print(Fore.BLUE + "Greeks and Sensitivity Analysis")
+        print("=" * 125)
+        print("1. Delta(Δ)")
+        print("2. Gamma(Γ)")
+        print("3. Theta(Θ)" )
+        print("4. Vega(ν)")
+        print("5. Rho(ρ)")
+        print("6. To return the Black Scholes Model")
+        option_greeks = input(f"Please select your preferred option {name}:")
+        print("")
+        print("")
+        if option_greeks == "1":
+            delta_definition()
+            call_put_matplotlib()
+        elif option_greeks == "2":
+            gamma_definition()
+            d1_d2_matplotlib()
+        elif option_greeks == "3":
+            theta_definition()
+        elif option_greeks == "4":
+            vega_definition()
+        elif option_greeks == "5":
+            rho_definition()
+        elif option_greeks == "6":
+            return
+        else:
+            print(Fore.RED + "Invalid option. Please select a valid option.")
+
+
 def blackscholes_formula_branch():
     while True:
         print("=" * 125)
-        print("These are the Formulae which the Black Scholes Model is based on")
+        print(Fore.BLUE + "These are the Formulae which the Black Scholes Model is based on")
         print("=" * 125)
         print("1. Call and Put Option Price")
         print("2. Asset Distribution Adjuster (d1) and Probability of Exercise (d2)")
@@ -1066,7 +1228,7 @@ def blackscholes_formula_branch():
 def branch_blackscholes():
     while True:
         print("=" * 125)
-        print(f"Welcome to the Black Scholes Model {name}!")
+        print(Fore.BLUE + f"Welcome to the Black Scholes Model {name}!")
         print("=" * 125)
         print("1. What are the Assumptions of the Black Scholes Model?")
         print("2. What are the Main uses of the Black Scholes Model?")
@@ -1075,7 +1237,7 @@ def branch_blackscholes():
         print("5. View the Black Scholes Formulae?")
         print("6. Calculation utilizing the Black Scholes Model")
         print("7. Return to the Main Menu")
-        option = input(f"Please select your preferred option {name}:")
+        option = input(Fore.GREEN + f"Please select your preferred option {name}:")
         print("")
         print("")
         if option == "1":
@@ -1085,7 +1247,7 @@ def branch_blackscholes():
         elif option == "3":
             parameters_for_blackscholes()
         elif option == "4":
-            print("Greeks and Sensitivity Analysis")
+            greeks_definition()
         elif option == "5":
             blackscholes_formula_branch()
         elif option == "6":
@@ -1093,8 +1255,7 @@ def branch_blackscholes():
         elif option == "7":
             return
         else:
-            print("Invalid option. Please select a valid option.")
-
+            print(Fore.RED + "Invalid option. Please select a valid option.")
 
 
 
