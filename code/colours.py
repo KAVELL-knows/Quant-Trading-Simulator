@@ -163,3 +163,7 @@ print(SLATE_DARK_BG + QUANT_SILVER + "  Θ (Theta): " + CRIMSON + "-0.0480  " + 
 print(flow("✦ CRIMSON TO ELECTRIC MAGENTA FLOW ✦", (220, 20, 60), (255, 0, 144)))
 print(flow("✦ ELECTRIC MAGENTA TO GLOW LILAC ✦", (255, 0, 144), (221, 160, 255)))
 print(flow("✦ BLACK-SCHOLES: LILAC TO CYBER VIOLET ✦", (221, 160, 255), (138, 43, 226)))
+
+
+print("TESTING")
+print(shimmer("✦ 67 on the black scholes model ✦", (184, 134, 11), (255, 250, 205)))
