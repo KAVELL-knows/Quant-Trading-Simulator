@@ -43,17 +43,6 @@ def glow(text, fg_tuple, bg_tuple):
     bg = bg_rgb(*bg_tuple)
     return f"{Style.BRIGHT}{fg}{bg} {text} "
 
-# Test out your fancy & metallic colors!
-print(Style.BRIGHT + GOLD + "✦ 24K Luxury Gold Text ✦")
-print(Style.BRIGHT + SILVER + "✦ Sleek Sterling Silver Text ✦")
-print(ROSE_GOLD + "✧ Aesthetic Rose Gold Text ✧")
-print(LAVENDER + "✧ Dreamy Pastel Lavender ✧")
-print(MINT + "✧ Soft Aesthetic Mint ✧")
-
-# Test out the "Glow" effect (bright neon text over a matching dark aura)
-print(glow("NEON CYBER CYAN GLOW", (0, 255, 255), (0, 45, 55)))
-print(glow("ELECTRIC PINK GLOW", (255, 105, 180), (55, 0, 30)))
-print(glow("ROYAL GOLD GLOW", (255, 223, 0), (50, 40, 0)))
 
 
 
@@ -101,19 +90,6 @@ def shimmer(text, color1, color2):
         result += f"{Style.BRIGHT}{rgb(r, g, b)}{char}"
     return result
 
-# Test the new colors!
-print(Style.BRIGHT + EMERALD + "◆ Radiant Emerald Green ◆")
-print(Style.BRIGHT + DIAMOND + "◆ Ice Cold Diamond Blue ◆")
-print(Style.BRIGHT + RUBY + "◆ Deep Royal Ruby Red ◆")
-print(NEBULA_PINK + "★ Cosmic Nebula Pink ★")
-print(TURQUOISE + "☀ Caribbean Turquoise Water ☀")
-
-# Test the glossy "Shimmer" reflection effect!
-print(shimmer("✦ POLISHED 24K GOLD SHIMMER ✦", (184, 134, 11), (255, 250, 205)))
-print(shimmer("✦ HOLOGRAPHIC DIAMOND SHINE ✦", (120, 180, 255), (255, 255, 255)))
-print(shimmer("✦ ROYAL AMETHYST GLOW ✦", (102, 51, 153), (240, 190, 255)))
-
-
 
 # --- Magenta & Crimson Shades ---
 CRIMSON = rgb(220, 20, 60)
@@ -147,23 +123,3 @@ def flow(text, start_rgb, end_rgb):
         b = int(start_rgb[2] + (end_rgb[2] - start_rgb[2]) * ratio)
         result += f"{Style.BRIGHT}{rgb(r, g, b)}{char}"
     return result
-
-# --- Test the Aesthetic Shades ---
-print(Style.BRIGHT + CRIMSON + "◆ CRIMSON: Deep & Dramatic ◆")
-print(Style.BRIGHT + ELECTRIC_MAGENTA + "◆ ELECTRIC MAGENTA: Vibrant Neon ◆")
-print(Style.BRIGHT + GLOW_LILAC + "✧ GLOW LILAC: Dreamy Aesthetic ✧")
-print(SOFT_LILAC + "✧ SOFT LILAC: Pastel & Smooth ✧")
-
-# --- Black-Scholes Quant Terminal Vibe ---
-print("\n" + VOID_BLACK_BG + Style.BRIGHT + GLOW_LILAC + "  ∑ BLACK-SCHOLES PRICING ENGINE  ")
-print(SLATE_DARK_BG + QUANT_SILVER + "  Δ (Delta): " + ALPHA_MINT + "+0.6420  " + QUANT_SILVER + "|  Γ (Gamma): " + GAMMA_GOLD + "0.0315  ")
-print(SLATE_DARK_BG + QUANT_SILVER + "  Θ (Theta): " + CRIMSON + "-0.0480  " + QUANT_SILVER + "|  ν (Vega):  " + ELECTRIC_MAGENTA + "0.1890  \n")
-
-# --- Smooth Aesthetic Flows ---
-print(flow("✦ CRIMSON TO ELECTRIC MAGENTA FLOW ✦", (220, 20, 60), (255, 0, 144)))
-print(flow("✦ ELECTRIC MAGENTA TO GLOW LILAC ✦", (255, 0, 144), (221, 160, 255)))
-print(flow("✦ BLACK-SCHOLES: LILAC TO CYBER VIOLET ✦", (221, 160, 255), (138, 43, 226)))
-
-
-print("TESTING")
-print(shimmer("✦ 67 on the black scholes model ✦", (184, 134, 11), (255, 250, 205)))

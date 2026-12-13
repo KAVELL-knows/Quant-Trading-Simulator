@@ -57,17 +57,17 @@ def call_put_formula():
     print("Call Option Price (C) = S*N(d1) - K*e^(-rT)*N(d2)")
     print("Put Option Price (P) = K*e^(-rT)*N(-d2) - S*N(-d1)")
     print("")
-    print("Where:")
-    print("S = Current stock price")
-    print("K = Strike price of the option")
-    print("T = Time to expiration in years")
-    print("r = Risk-free interest rate (as a decimal)")
-    print("N() = Cumulative distribution function of the standard normal distribution")
+    print(shimmer("Where: ", (102, 51, 153), (240, 190, 255)))
+    print(Style.BRIGHT + ELECTRIC_MAGENTA +  "S "  + Style.RESET_ALL +  "= Current stock price")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA +  "K "  + Style.RESET_ALL +  "= Strike price of the option")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA +  "T "  + Style.RESET_ALL +  "= Time to expiration in years")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA +  "r "  + Style.RESET_ALL +  "= Risk-free interest rate (as a decimal)")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA +  "N()"  + Style.RESET_ALL + "= Cumulative distribution function of the standard normal distribution")
     print("")
     print("d1 = [ln(S/K) + (r + σ²/2) * T] / (σ * √T)")
     print("d2 = d1 - σ * √T")
     print("")
-    print("σ = Volatility of the stock's returns (as a decimal)")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA +  "σ = Volatility of the stock's returns (as a decimal)")
     print("")
 
 def call_put_matplotlib():
@@ -102,171 +102,172 @@ def call_put_matplotlib():
 def use_the_black_scholes():
     while True:
         try:
-            stock_price = float(input("Enter the current stock price: "))
+            stock_price = float(input(QUANT_SILVER + "Enter the current stock price: "))
             if not math.isfinite(stock_price):
-                print("You enterred an INFINITE VALUE. Please dont!")
+                print(Fore.RED + "You enterred an INFINITE VALUE. Please dont!")
                 continue
             if stock_price > 0:
                 break
-            print("Please re-enter a stock price greater than 0")
+            print(Fore.RED + "Please re-enter a stock price greater than 0")
         except ValueError:
-            print("Please re-enter a NUMERICAL VALUE for the stock price that is greater than 0")
+            print(Fore.RED + "Please re-enter a NUMERICAL VALUE for the stock price that is greater than 0")
 
 
     while True:
         try:
-            strike_price = float(input("Enter the strike price: "))
+            strike_price = float(input(QUANT_SILVER + "Enter the strike price: "))
             if not math.isfinite(strike_price):
-                print("You enterred an INFINITE VALUE. Please dont!")
+                print(Fore.RED + "You enterred an INFINITE VALUE. Please dont!")
                 continue
             if strike_price > 0:
                 break
-            print("Please re-enter a strike price greater than 0")
+            print(Fore.RED + "Please re-enter a strike price greater than 0")
         except ValueError:
-            print("Please re-enter a NUMERICAL VALUE for the strike price that is greater than 0")
+            print(Fore.RED + "Please re-enter a NUMERICAL VALUE for the strike price that is greater than 0")
 
     while True:
         try:
-            time_to_expiration = float(input("Enter the time to expiration in years: "))
+            time_to_expiration = float(input(QUANT_SILVER + "Enter the time to expiration in years: "))
             if not math.isfinite(time_to_expiration):
                 print("You enterred an INFINITE VALUE. Please dont!")
                 continue
             if time_to_expiration > 0:
                 break
-            print("Please re-enter a time to expiration price greater than 0")
+            print(Fore.RED + "Please re-enter a time to expiration price greater than 0")
         except ValueError:
-            print("Please re-enter a NUMERICAL VALUE for the time to expiration that is greater than 0")
+            print(Fore.RED + "Please re-enter a NUMERICAL VALUE for the time to expiration that is greater than 0")
 
     while True:
         try:
-            risk_free_rate = float(input("Enter the risk-free interest rate (e.g. 0.10 for 10%): "))
+            risk_free_rate = float(input(QUANT_SILVER + "Enter the risk-free interest rate (e.g. 0.10 for 10%): "))
             if not math.isfinite(risk_free_rate):
                 print("You enterred an INFINITE VALUE. Please dont!")
                 continue
             if risk_free_rate > -1:
                 break
-            print("Please re-enter a risk-free interest rate greater than -100%")
+            print(Fore.RED + "Please re-enter a risk-free interest rate greater than -100%")
         except ValueError:
-            print("Please re-enter a NUMERICAL VALUE for the risk-free interest rate that is greater than -100%")
+            print(Fore.RED + "Please re-enter a NUMERICAL VALUE for the risk-free interest rate that is greater than -100%")
         
     while True:
         try:
-            volatility = float(input("Enter the volatility (e.g. 0.10 for 10%): "))
+            volatility = float(input(QUANT_SILVER + "Enter the volatility (e.g. 0.10 for 10%): "))
             if not math.isfinite(volatility):
-                print("You enterred an INFINITE VALUE. Please dont!")
+                print(Fore.RED + "You enterred an INFINITE VALUE. Please dont!")
                 continue
             if volatility > 0:
                 break
-            print("Please re-enter a volatility greater than 0")
+            print(Fore.RED + "Please re-enter a volatility greater than 0")
         except ValueError:
-            print("Please re-enter a NUMERICAL VALUE for the volatility that is greater than 0")
+            print(Fore.RED + "Please re-enter a NUMERICAL VALUE for the volatility that is greater than 0")
 
     d1 = (math.log(stock_price / strike_price) + (risk_free_rate + (volatility ** 2) / 2) * time_to_expiration) / (volatility * math.sqrt(time_to_expiration))
     d2 = d1 - (volatility * math.sqrt(time_to_expiration))
     print("")
-    print(f"The Asset Distribution Adjuster (d1):{d1:.4f}")
-    print(f"The Probability of Exercise (d2): {d2:.4f}")
+    print(QUANT_SILVER + f"The Asset Distribution Adjuster (d1):{d1:.4f}")
+    print(QUANT_SILVER + f"The Probability of Exercise (d2): {d2:.4f}")
 
     def normal_distribution(x):
         return (1 + math.erf(x / math.sqrt(2))) / 2
 
     Normal_d1 = normal_distribution(d1)
     Normal_d2 = normal_distribution(d2)
-    print(f"Normally Distributed (d1): {Normal_d1:.4f}")
-    print(f"Normally Distributed (d2): {Normal_d2:.4f}")
+    print(QUANT_SILVER + f"Normally Distributed (d1): {Normal_d1:.4f}")
+    print(QUANT_SILVER + f"Normally Distributed (d2): {Normal_d2:.4f}")
 
     Normal_negd2 = normal_distribution(-d2) 
     Normal_negd1 = normal_distribution(-d1)
 
     #C = SN(d1) - K(e^-rT)N(d2)
     call_option_pricing = (stock_price * Normal_d1)-(strike_price * math.exp(-risk_free_rate * time_to_expiration) * Normal_d2)
-    print(f"Theoretical Call Option Price: ${call_option_pricing:.4f}")
+    print(ALPHA_MINT + f"Theoretical Call Option Price: ${call_option_pricing:.4f}")
 
     #P = K(e^-rT) N(-d2) SN(-d1)
     put_option_pricing = (strike_price * math.exp(-risk_free_rate * time_to_expiration)) * Normal_negd2 - (stock_price * Normal_negd1)
-    print(f"Theoretical Put Option Price: ${put_option_pricing:.4f}")
+    print(ALPHA_MINT + f"Theoretical Put Option Price: ${put_option_pricing:.4f}")
 
     # Put-Call Parity
     parity_left_side = call_option_pricing - put_option_pricing
     parity_right_side = stock_price - (strike_price * math.exp(-risk_free_rate * time_to_expiration))
-    print("Put-Call Parity Verification")
-    print(f"Left Side: {parity_left_side:.4f}")
-    print(f"Right Side: {parity_right_side:.4f}")
+    print(GAMMA_GOLD + "Put-Call Parity Verification")
+    print(QUANT_SILVER + f"Left Side: {parity_left_side:.4f}")
+    print(QUANT_SILVER + f"Right Side: {parity_right_side:.4f}")
     if math.isclose(parity_left_side, parity_right_side, rel_tol=1e-9):
-        print("Put-Call Parity: VERIFIED")
+        print(ALPHA_MINT + "Put-Call Parity: VERIFIED")
     else:
-        print("Put-Call Parity: FAILED")
+        print(RUBY + "Put-Call Parity: FAILED")
 
     #greek delta option
     print("")
     call_delta = Normal_d1
     put_delta = Normal_d1 - 1
-    print(f"Call Option Delta: {call_delta:.4f}")
-    print(f"Put Option Delta: {put_delta:.4f}")
+    print(ALPHA_MINT + f"Call Option Delta: {call_delta:.4f}")
+    print(RUBY + f"Put Option Delta: {put_delta:.4f}")
     print("")
+
     #Gamma 
     def normal_density(x):
         return (math.exp(-0.5 * x ** 2)) / math.sqrt(2 * math.pi)
 
     gamma = normal_density(d1) / (stock_price * volatility * math.sqrt(time_to_expiration))
-    print(f"Call Gamma: {gamma:.4f}")
-    print(f"Put Gamma: {gamma:.4f}")
+    print(ALPHA_MINT + f"Call Gamma: {gamma:.4f}")
+    print(ALPHA_MINT + f"Put Gamma: {gamma:.4f}")
 
     #Call Theta
 
     call_theta = (- (stock_price * normal_density(d1) * volatility) / (2 * math.sqrt(time_to_expiration))) - (risk_free_rate * strike_price * math.exp(-risk_free_rate * time_to_expiration) * Normal_d2)
     put_theta = (- (stock_price * normal_density(d1) * volatility) / (2 * math.sqrt(time_to_expiration))) + (risk_free_rate * strike_price * math.exp(-risk_free_rate * time_to_expiration) * Normal_negd2)
-    print(f"Call Theta: {call_theta:.4f}")
-    print(f"Put Theta: {put_theta:.4f}")
+    print(RUBY + f"Call Theta: {call_theta:.4f}")
+    print(RUBY + f"Put Theta: {put_theta:.4f}")
     call_daily_theta = call_theta / 365
     put_daily_theta = put_theta / 365
-    print(f"Call Daily Theta: {call_daily_theta:.4f}")
-    print(f"Put Daily Theta: {put_daily_theta:.4f}")
+    print(RUBY + f"Call Daily Theta: {call_daily_theta:.4f}")
+    print(RUBY + f"Put Daily Theta: {put_daily_theta:.4f}")
 
     #Vega
     vega = stock_price * normal_density(d1) * math.sqrt(time_to_expiration)
-    print(f"Call Vega: {vega:.4f}")
-    print(f"Put Vega: {vega:.4f}")
+    print(ALPHA_MINT + f"Call Vega: {vega:.4f}")
+    print(ALPHA_MINT + f"Put Vega: {vega:.4f}")
     call_vega_1_percent = vega / 100
     put_vega_1_percent = vega / 100
-    print(f"Call Vega for 1% change in volatility: {call_vega_1_percent:.4f}")
-    print(f"Put Vega for 1% change in volatility: {put_vega_1_percent:.4f}")
+    print(ALPHA_MINT + f"Call Vega for 1% change in volatility: {call_vega_1_percent:.4f}")
+    print(ALPHA_MINT + f"Put Vega for 1% change in volatility: {put_vega_1_percent:.4f}")
 
     #Rho
     call_rho = strike_price * time_to_expiration * math.exp(-risk_free_rate * time_to_expiration) * Normal_d2
     put_rho = -strike_price * time_to_expiration * math.exp(-risk_free_rate * time_to_expiration) * Normal_negd2
-    print(f"Call Rho: {call_rho:.4f}")
-    print(f"Put Rho: {put_rho:.4f}")
+    print(ALPHA_MINT + f"Call Rho: {call_rho:.4f}")
+    print(RUBY + f"Put Rho: {put_rho:.4f}")
 
     call_rho_1_percent = call_rho / 100
     put_rho_1_percent = put_rho / 100
-    print(f"Call Rho for 1% change in interest rate: {call_rho_1_percent:.4f}")
-    print(f"Put Rho for 1% change in interest rate: {put_rho_1_percent:.4f}")   
+    print(ALPHA_MINT + f"Call Rho for 1% change in interest rate: {call_rho_1_percent:.4f}")
+    print(RUBY + f"Put Rho for 1% change in interest rate: {put_rho_1_percent:.4f}")   
 
 
     # Greeks Summary
     print("")
-    print("=" * 51)
-    print(Fore.BLUE + "BLACK-SCHOLES GREEKS SUMMARY".center(51))
-    print("=" * 51)
-    print(f"{'Greek':<17}{'Call Option':>17}{'Put Option':>17}")
-    print("-" * 51)
-    print(f"{'Delta':<17}{call_delta:>17.4f}{put_delta:>17.4f}")
-    print(f"{'Gamma':<17}{gamma:>17.4f}{gamma:>17.4f}")
-    print(f"{'Theta':<17}{call_theta:>17.4f}{put_theta:>17.4f}")
-    print(f"{'Vega (1%)':<17}{call_vega_1_percent:>17.4f}{put_vega_1_percent:>17.4f}")
-    print(f"{'Rho (1%)':<17}{call_rho_1_percent:>17.4f}{put_rho_1_percent:>17.4f}")
-    print("-" * 51)
+    print(GLOW_LILAC + "=" * 51)
+    print(shimmer("BLACK-SCHOLES GREEKS SUMMARY", (102, 51, 153), (240, 190, 255)).center(51))
+    print(GLOW_LILAC + "=" * 51)
+    print(QUANT_SILVER + f"{'Greek':<17}{'Call Option':>17}{'Put Option':>17}")
+    print(GLOW_LILAC + "-" * 51)
+    print(QUANT_SILVER + f"{'Delta':<17}{call_delta:>17.4f}{put_delta:>17.4f}")
+    print(QUANT_SILVER + f"{'Gamma':<17}{gamma:>17.4f}{gamma:>17.4f}")
+    print(QUANT_SILVER + f"{'Theta':<17}{call_theta:>17.4f}{put_theta:>17.4f}")
+    print(QUANT_SILVER + f"{'Vega (1%)':<17}{call_vega_1_percent:>17.4f}{put_vega_1_percent:>17.4f}")
+    print(QUANT_SILVER + f"{'Rho (1%)':<17}{call_rho_1_percent:>17.4f}{put_rho_1_percent:>17.4f}")
+    print(GLOW_LILAC + "-" * 51)
 
 
     #Option Price Sensitivity Simulator
-    print("=" * 51)
-    print(Fore.BLUE + "STOCK PRICE SENSITIVITY SIMULATOR".center(51))
-    print("=" * 51)
+    print(GLOW_LILAC + "=" * 51)
+    print(shimmer("STOCK PRICE SENSITIVITY SIMULATOR", (102, 51, 153), (240, 190, 255)).center(51))
+    print(GLOW_LILAC + "=" * 51)
     print("")
-    starting_stock_price = float(input("Enter the starting stock price for sensitivity analysis: "))
-    ending_stock_price = float(input("Enter the ending stock price for sensitivity analysis: "))
-    price_increment = float(input("Enter the price increment for sensitivity analysis: "))
+    starting_stock_price = float(input(QUANT_SILVER + "Enter the starting stock price for sensitivity analysis: "))
+    ending_stock_price = float(input(QUANT_SILVER + "Enter the ending stock price for sensitivity analysis: "))
+    price_increment = float(input(QUANT_SILVER + "Enter the price increment for sensitivity analysis: "))
 
 
     stock_prices = []
@@ -321,19 +322,19 @@ def use_the_black_scholes():
 
 
         print("")
-        print("-" * 51)
-        print(f"{'Stock Price:':<15} ${i:>10.2f}")
-        print("-" * 51)
-        print(f"{'Call Price:':<15} ${simulated_call_price:>10.4f} | {'Put Price:':<12} ${simulated_put_price:>10.4f}")
-        print("-" * 51)
-        print(f"{'Call Delta:':<15} {simulated_call_delta:>10.4f} | {'Put Delta:':<12} {simulated_put_delta:>10.4f}")
-        print("-" * 51)
-        print(f"{'Gamma:':<15} {simulated_gamma:>10.4f} | {'Vega:':<12} {simulated_vega:>10.4f}")
-        print("-" * 51)
-        print(f"{'Call Theta:':<15} {simulated_call_theta:>10.4f} | {'Put Theta:':<12} {simulated_put_theta:>10.4f}")
-        print("-" * 51)
-        print(f"{'Call Rho:':<15} {simulated_call_rho:>10.4f} | {'Put Rho:':<12} {simulated_put_rho:>10.4f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Stock Price:':<15} ${i:>10.2f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Price:':<15} ${simulated_call_price:>10.4f} | {'Put Price:':<12} ${simulated_put_price:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Delta:':<15} {simulated_call_delta:>10.4f} | {'Put Delta:':<12} {simulated_put_delta:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Gamma:':<15} {simulated_gamma:>10.4f} | {'Vega:':<12} {simulated_vega:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Theta:':<15} {simulated_call_theta:>10.4f} | {'Put Theta:':<12} {simulated_put_theta:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Rho:':<15} {simulated_call_rho:>10.4f} | {'Put Rho:':<12} {simulated_put_rho:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
 
     #Stock Price Sensitivity Graph
     fig, axes = plt.subplots(3, 2, figsize=(14, 12))
@@ -402,14 +403,14 @@ def use_the_black_scholes():
 
 
     # Volatility Sensitivity Simulator
-    print("=" * 51)
-    print(Fore.BLUE + "VOLATILITY SENSITIVITY SIMULATOR".center(51))
-    print("=" * 51)
+    print(GLOW_LILAC + "=" * 51)
+    print(shimmer("VOLATILITY SENSITIVITY SIMULATOR", (102, 51, 153), (240, 190, 255)).center(51))
+    print(GLOW_LILAC + "=" * 51)
     print("")
 
-    starting_volatility = float(input("Enter the starting volatility for sensitivity analysis: "))
-    ending_volatility = float(input("Enter the ending volatility for sensitivity analysis: "))
-    volatility_increment = float(input("Enter the volatility increment for sensitivity analysis: "))
+    starting_volatility = float(input(QUANT_SILVER + "Enter the starting volatility for sensitivity analysis: "))
+    ending_volatility = float(input(QUANT_SILVER + "Enter the ending volatility for sensitivity analysis: "))
+    volatility_increment = float(input(QUANT_SILVER + "Enter the volatility increment for sensitivity analysis: "))
 
 
     volatilities = []
@@ -469,19 +470,19 @@ def use_the_black_scholes():
         put_rhos_volatility.append(simulated_put_rho)
 
         print("")
-        print("-" * 51)
-        print(f"{'Volatility:':<15} {simulated_volatility:>8.2%}")
-        print("-" * 51)
-        print(f"{'Call Price:':<15} ${simulated_call_price:>10.4f} | {'Put Price:':<12} ${simulated_put_price:>10.4f}")
-        print("-" * 51)
-        print(f"{'Call Delta:':<15} {simulated_call_delta:>10.4f} | {'Put Delta:':<12} {simulated_put_delta:>10.4f}")
-        print("-" * 51)
-        print(f"{'Gamma:':<15} {simulated_gamma:>10.4f} | {'Vega:':<12} {simulated_vega:>10.4f}")
-        print("-" * 51)
-        print(f"{'Call Theta:':<15} {simulated_call_theta:>10.4f} | {'Put Theta:':<12} {simulated_put_theta:>10.4f}")
-        print("-" * 51)
-        print(f"{'Call Rho:':<15} {simulated_call_rho:>10.4f} | {'Put Rho:':<12} {simulated_put_rho:>10.4f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Volatility:':<15} {simulated_volatility:>8.2%}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Price:':<15} ${simulated_call_price:>10.4f} | {'Put Price:':<12} ${simulated_put_price:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Delta:':<15} {simulated_call_delta:>10.4f} | {'Put Delta:':<12} {simulated_put_delta:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Gamma:':<15} {simulated_gamma:>10.4f} | {'Vega:':<12} {simulated_vega:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Theta:':<15} {simulated_call_theta:>10.4f} | {'Put Theta:':<12} {simulated_put_theta:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Rho:':<15} {simulated_call_rho:>10.4f} | {'Put Rho:':<12} {simulated_put_rho:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
 
 
     #Volatility Sensitivity Graph
@@ -554,9 +555,9 @@ def use_the_black_scholes():
     print("=" * 51)
     print("")
 
-    starting_time = float(input("Enter the starting time to expiration in years: "))
-    ending_time = float(input("Enter the ending time to expiration in years: "))
-    time_increment = float(input("Enter the time increment in years: "))
+    starting_time = float(input(QUANT_SILVER + "Enter the starting time to expiration in years: "))
+    ending_time = float(input(QUANT_SILVER + "Enter the ending time to expiration in years: "))
+    time_increment = float(input(QUANT_SILVER + "Enter the time increment in years: "))
 
     times = []
     call_price_time = []
@@ -617,19 +618,19 @@ def use_the_black_scholes():
         put_rhos_time.append(simulated_put_rho)
         
         print("")
-        print("-" * 51)
-        print(f"{'Time to Expiration:':<22} {simulated_time:>8.2f} years")
-        print("-" * 51)
-        print(f"{'Call Price:':<15} ${simulated_call_price:>10.4f} | {'Put Price:':<12} ${simulated_put_price:>10.4f}")
-        print("-" * 51)
-        print(f"{'Call Delta:':<15} {simulated_call_delta:>10.4f} | {'Put Delta:':<12} {simulated_put_delta:>10.4f}")
-        print("-" * 51)
-        print(f"{'Gamma:':<15} {simulated_gamma:>10.4f} | {'Vega:':<12} {simulated_vega:>10.4f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Time to Expiration:':<22} {simulated_time:>8.2f} years")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Price:':<15} ${simulated_call_price:>10.4f} | {'Put Price:':<12} ${simulated_put_price:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Delta:':<15} {simulated_call_delta:>10.4f} | {'Put Delta:':<12} {simulated_put_delta:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Gamma:':<15} {simulated_gamma:>10.4f} | {'Vega:':<12} {simulated_vega:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
         print(f"{'Call Theta:':<15} {simulated_call_theta:>10.4f} | {'Put Theta:':<12} {simulated_put_theta:>10.4f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
         print(f"{'Call Rho:':<15} {simulated_call_rho:>10.4f} | {'Put Rho:':<12} {simulated_put_rho:>10.4f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
 
 
     #Time Sensitivity Graph
@@ -697,14 +698,14 @@ def use_the_black_scholes():
 
 
     # Risk-Free Rate Sensitivity Simulator
-    print("=" * 51)
+    print(GLOW_LILAC + "=" * 51)
     print(Fore.BLUE + "RISK-FREE RATE SENSITIVITY SIMULATOR".center(51))
-    print("=" * 51)
+    print(GLOW_LILAC + "=" * 51)
     print("")
 
-    starting_rate = float(input("Enter the starting risk-free rate: "))
-    ending_rate = float(input("Enter the ending risk-free rate: "))
-    rate_increment = float(input("Enter the risk-free rate increment: "))
+    starting_rate = float(input(QUANT_SILVER + "Enter the starting risk-free rate: "))
+    ending_rate = float(input(QUANT_SILVER + "Enter the ending risk-free rate: "))
+    rate_increment = float(input(QUANT_SILVER + "Enter the risk-free rate increment: "))
 
 
     risk_free_rates = []
@@ -768,19 +769,19 @@ def use_the_black_scholes():
 
         
         print("")
-        print("-" * 51)
-        print(f"{'Risk-Free Rate:':<22} {simulated_rate:>8.2%}")
-        print("-" * 51)
-        print(f"{'Call Price:':<15} ${simulated_call_price:>10.4f} | {'Put Price:':<12} ${simulated_put_price:>10.4f}")
-        print("-" * 51)
-        print(f"{'Call Delta:':<15} {simulated_call_delta:>10.4f} | {'Put Delta:':<12} {simulated_put_delta:>10.4f}")
-        print("-" * 51)
-        print(f"{'Gamma:':<15} {simulated_gamma:>10.4f} | {'Vega:':<12} {simulated_vega:>10.4f}")
-        print("-" * 51)
-        print(f"{'Call Theta:':<15} {simulated_call_theta:>10.4f} | {'Put Theta:':<12} {simulated_put_theta:>10.4f}")
-        print("-" * 51)
-        print(f"{'Call Rho:':<15} {simulated_call_rho:>10.4f} | {'Put Rho:':<12} {simulated_put_rho:>10.4f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Risk-Free Rate:':<22} {simulated_rate:>8.2%}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Price:':<15} ${simulated_call_price:>10.4f} | {'Put Price:':<12} ${simulated_put_price:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Delta:':<15} {simulated_call_delta:>10.4f} | {'Put Delta:':<12} {simulated_put_delta:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Gamma:':<15} {simulated_gamma:>10.4f} | {'Vega:':<12} {simulated_vega:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Theta:':<15} {simulated_call_theta:>10.4f} | {'Put Theta:':<12} {simulated_put_theta:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
+        print(QUANT_SILVER + f"{'Call Rho:':<15} {simulated_call_rho:>10.4f} | {'Put Rho:':<12} {simulated_put_rho:>10.4f}")
+        print(GLOW_LILAC + "-" * 51)
 
 
     #Time Sensitivity Graph
@@ -848,14 +849,14 @@ def use_the_black_scholes():
 
 
     #Strike Price Sensitivity Simulator
-    print("=" * 51)
-    print(Fore.BLUE + "STRIKE PRICE SENSITIVITY SIMULATOR".center(51))
-    print("=" * 51)
+    print(GLOW_LILAC + "=" * 51)
+    print(shimmer("STRIKE PRICE SENSITIVITY SIMULATOR", (102, 51, 153), (240, 190, 255)).center(51))
+    print(GLOW_LILAC + "=" * 51)
     print("")
 
-    starting_strike = float(input("Enter the starting strike price: "))
-    ending_strike = float(input("Enter the ending strike price: "))
-    strike_increment = float(input("Enter the strike price increment: "))
+    starting_strike = float(input(QUANT_SILVER + "Enter the starting strike price: "))
+    ending_strike = float(input(QUANT_SILVER + "Enter the ending strike price: "))
+    strike_increment = float(input(QUANT_SILVER + "Enter the strike price increment: "))
 
 
     strike_prices = []
@@ -919,19 +920,19 @@ def use_the_black_scholes():
 
 
         print("")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
         print(f"{'Strike Price:':<22} ${simulated_strike:>8.2f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
         print(f"{'Call Price:':<15} ${simulated_call_price:>10.4f} | {'Put Price:':<12} ${simulated_put_price:>10.4f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
         print(f"{'Call Delta:':<15} {simulated_call_delta:>10.4f} | {'Put Delta:':<12} {simulated_put_delta:>10.4f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
         print(f"{'Gamma:':<15} {simulated_gamma:>10.4f} | {'Vega:':<12} {simulated_vega:>10.4f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
         print(f"{'Call Theta:':<15} {simulated_call_theta:>10.4f} | {'Put Theta:':<12} {simulated_put_theta:>10.4f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
         print(f"{'Call Rho:':<15} {simulated_call_rho:>10.4f} | {'Put Rho:':<12} {simulated_put_rho:>10.4f}")
-        print("-" * 51)
+        print(GLOW_LILAC + "-" * 51)
 
 
     #Strike Price Sensitivity Graph
@@ -1258,7 +1259,3 @@ def branch_blackscholes():
             return
         else:
             print(Fore.RED + "Invalid option. Please select a valid option.")
-
-
-
-branch_blackscholes()
