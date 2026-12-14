@@ -3731,3 +3731,212 @@ I also created another function this is the show the 5 parameters of the black s
 I had to create a function and introduce the a while loop where the person would select the number which is the option that they want to choose so they can view the assumption, the main uses as well as the definition and the calculation. 
 
 Right now I am currently getting an issue where if i try to run the code I am getting an issue. For examples when I type 1 the code itself is giving an error so tomorrow I will have a better look at it and try to see what is wrong with it. 
+
+DAY 146
+03/12/2026
+
+I started off the day by fixing the bug. It was easy to fix I just forgot that if I wnatedthe function to run I need to call for it under where it was defined not above. 
+
+I worked on the front ent side after that would include doing a board of = * 125 by the Welcome to black scholes message. I wanted to make the terminal easier to read so what I did was add some white space.
+
+I went to the market place file and added in an option for the Black Scholes function to be ran so now that works. 
+
+I tested ran again and the code seems to work fine. I do have some ideas in mind for future improvements. 
+
+That would include 
+1. a section for fomulae using the latex section once i install that 
+2. I want to try to separate out the calculation function for the Black Scholes as well I am not sure yet how to I am going to do it but I would like to do something where you click it it carries you to another section and from there you have the ability to perform the calculation and choose the graphs which you want to see rather than forcing you to view every graph all in one. 
+3. I do want to create a section with the terminology for greeks. I actually want to do a section for the terminology for every financial section.
+
+I ended the day by adding in some defintions for the section with the 5 parameters of the black scholes as well as what it does. 
+
+DAY 147
+04/12/2026
+
+Today I want to include the formulae in using Latex 
+
+so I first started by downloading the latex formulae.
+
+pip install sympy
+
+So I was able to install the latex and it is not what I expected. What I am going to do is show the formulation on the Matplot library using the latex 
+
+I am struggling to learn how to implement the black scholes formulae myself so I am testing different equations on the side and once I get the hang out of it I will write up the Black Schole Equation
+
+I ended the day by adding in the branch for the black scholes formula. 
+
+DAY 148
+05/12/2026
+
+I got through with the formulae
+I ran the formulae in a function known as black_scholes_formula_matplotlib()
+
+I defined all the symbols on the latex.
+For example
+    S, K, T, r, d1, d2 = sp.symbols('S K T r d_1 d_2')
+    sigma = sp.symbols('sigma')
+    N = sp.Function('N')
+
+    as well as the Normal Distribution 
+
+    Then I typed up the black scholes formula for the call and the put 
+    and i put that variable into the latex
+    SEE BELOW
+
+    call_option = S * N(d1) - K * sp.exp(-r * T) * N(d2)
+    put_option = K * sp.exp(-r * T) * N(-d2) - S * N(-d1)
+    
+    latex_call_option = sp.latex(call_option) 
+    latex_put_option = sp.latex(put_option)
+
+    As for the graph which I displayed it on 
+    I did the normal Bold title with sub headings one in crimson and the other in navy
+
+    ax.axis("off")
+    plt.tight_layout()
+    plt.show()
+
+What I am thinking right now is I could create some more branches when the formula option is selected that way Instead of force running all you choose which one you want to see one at a time. 
+
+Tomorrow I want to do the d1 and d2 and I would also like the show the calculus aspect of it 
+
+
+DAY 149
+06/12/2026
+
+Today, the coding was very straight foward as it was just a continuation from yesterday.
+
+I started off by creating a new branch that is dedicated to formulae
+within that branch I did the normal while loop and options
+I put in the function for call and put in this. 
+
+After, I moved on to the Formulae for d1 and d2
+
+I did the same where I created 2 functions
+one just for the formulae in text and another in matplot using the latex
+
+The mat plot was esstianlly the same format just with a different title colour and formulae. 
+
+DAY 150
+07/12/2026
+
+Today, I did substantial work. I started off the day by working on the greeks definition. 
+
+I did something similar to the formulae section where I created a whole new while loop with where you once you access that you can select the geek which you want to access. I did work on the Delta so far and tomorrow I want to work on the rest. 
+
+For each greek, I intend to show what it measures, examples of how each works and the formula for the call and put. I also had an idea. Can the colour of text in the terminal I window be changed or is it stuck as white
+
+and I found out about something called colorma so I went ahead and downloaded the lbrary. I didnt code anything with colour yet but I did test out the syntax and it was actually really exciting the see the terminal window a new colour. 
+
+This is how I tested it out 
+
+import colorama
+from colorama import Fore, Style
+
+colorama.init(autoreset=True)
+
+print(Fore.GREEN + "Installation successful!")
+print(Fore.RED + "This text is red.")
+print(Fore.BLUE + "This text is blue.")
+
+DAY 151
+08/12/2026
+
+Okay I am going to start off today by building on the greek defintions. 
+I am going to do alot of research and try to understand these greeks better and as I learn I will add. 
+
+I did the Gamma.. thats what it measures, long short and also the formula. 
+
+I also did Theta. Tomorrow I want to finish off with the greeks. 
+
+DAY 152
+09/12/2026
+
+I finished off the rho and the Vega, so now the definions part is complete. Tomorrow I will put in the colours in the terminal and I also want to do start the matplot for the formulae for each greek. 
+
+DAY 153
+10/12/2026
+
+Today, is the fun part I finally made the terminal colourful.
+
+I created a file and put more function in for colours I could find and google the pallet
+
+
+print(GOLD + "BLACK-SCHOLES PRICING ENGINE")
+
+print(NEON_CYAN + "Calculating option prices...")
+
+print(ALPHA_MINT + "CALL OPTION: $10.45")
+
+print(CRIMSON + "PUT OPTION: $5.57")
+
+print(shimmer("QUANTITATIVE FINANCE", (184, 134, 11), (255, 250, 205)))
+
+print(flow("IMPLIED VOLATILITY ANALYSIS", (0, 255, 255), (191, 0, 255)))
+
+print(glow("OPTIONS GREEKS", (255, 215, 0), (40, 30, 0)))
+
+DAY 154
+11/12/2026
+Today, I started to put colours into the Terminal Window 
+
+Okay so I just finished putting in all the colours. 
+
+I did Gold for the Black Scholes 
+Also for most of the headings I did purple
+I did red for each of the bullet points
+
+I did blue for all the headings. 
+
+DAY 155
+12/12/2026
+
+Today I finished doing all the colours for the black scholes model and it is finally complete I believe.
+I also added it into the main branch and removed all the colour palettes from showing
+Tomorrow I want to do the IV Heat map. 
+
+DAY 156 
+13/12/2026
+
+I have ideas in mind relating to the future of the passion project. 
+What has to get done:
+1. Branch the IV into the project
+2. I want to build my own pricing model.
+
+I started off today by Chat GPT ing and asking for feedback on my entire Black scholes Model.
+It gave me a 7.5 out of 10 and improve I should make. 
+
+The first issue had to do with the d1 and d2 definition in my Black Scholes Model 
+
+d1: Asset Distribution Adjuster and d2: Probability of Exercise aren't accurate mathematical descriptions.
+
+I changed that to:
+d1 (Black-Scholes intermediate value): 
+d2 (Black-Scholes intermediate value):
+
+Why this is better definiton?
+Neither d1 nor d2 is itself a probability
+
+It also suggested that I replace
+Normally Distributed (d1)
+Normally Distributed (d2)
+
+with 
+N(d1) - Standard normal CDF:
+N(d2) - Standard normal CDF:
+
+Why?
+d1 and d2 are raw z-scores (standard deviations), while N(d1) and N(d2) are the actual probabilities derived from them.
+When labelling Normal_d1 as "Normally Distributed (d1)", it blurs the line between the raw input score and the cumulative probability you actually calculated in Python
+
+For what Delta measures I also changed the definition. 
+
+Originally, I had Delta measures how much an option's price changes for every $1 move in the underlying stock.
+
+But I changed it to Delta estimates how much an option's price changes for a small $1 move in the underlying stock, assuming other factors remain constant.
+
+The reason for this change is simple. Delta is a local sensitivity estimate, not an exact prediction of the option's price change for every possible $1 movement.
+
+
+Afterwhich I began work on the implementation the IV heatmap.
+I has to be broken up just like the Black Scholes  Model 

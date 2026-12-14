@@ -230,7 +230,7 @@ stock = yf.Ticker(symbol)
 
 expiration_dates = stock.options
 
-expiration_date = input("Enter an expiration date: ")
+expiration_date = input("Enter an expiration date (eg. yyyy-mm-dd): ")
 options_chain = stock.option_chain(expiration_date)
 
 calls = options_chain.calls
