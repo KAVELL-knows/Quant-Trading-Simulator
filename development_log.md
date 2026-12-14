@@ -3940,3 +3940,13 @@ The reason for this change is simple. Delta is a local sensitivity estimate, not
 
 Afterwhich I began work on the implementation the IV heatmap.
 I has to be broken up just like the Black Scholes  Model 
+
+
+DAY 157
+13/12/2026
+
+Today I want to try to do out the entire IV section it out and create its loop. 
+
+I created the new while loops and connect it to the main branch. I also added in the colour just like I did for the black scholes model. I did branches for the assumption, definition, limitations and calculations.
+
+The biggest problem I see right now is both the Black scholes and IV can be improved. They have weak SE, math and calculations. I could obviously be better. And these are issues I want to fix later down. I would like to start building the KL Kavel Pricing Model Tomorrow. 

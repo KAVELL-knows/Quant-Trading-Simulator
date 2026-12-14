@@ -164,16 +164,16 @@ def use_the_black_scholes():
     d1 = (math.log(stock_price / strike_price) + (risk_free_rate + (volatility ** 2) / 2) * time_to_expiration) / (volatility * math.sqrt(time_to_expiration))
     d2 = d1 - (volatility * math.sqrt(time_to_expiration))
     print("")
-    print(QUANT_SILVER + f"The Asset Distribution Adjuster (d1):{d1:.4f}")
-    print(QUANT_SILVER + f"The Probability of Exercise (d2): {d2:.4f}")
+    print(QUANT_SILVER + f"d1 (Black-Scholes intermediate value): {d1:.4f}")
+    print(QUANT_SILVER + f"d2 (Black-Scholes intermediate value): {d2:.4f}")
 
     def normal_distribution(x):
         return (1 + math.erf(x / math.sqrt(2))) / 2
 
     Normal_d1 = normal_distribution(d1)
     Normal_d2 = normal_distribution(d2)
-    print(QUANT_SILVER + f"Normally Distributed (d1): {Normal_d1:.4f}")
-    print(QUANT_SILVER + f"Normally Distributed (d2): {Normal_d2:.4f}")
+    print(QUANT_SILVER + f"N(d1) - Standard normal CDF: {Normal_d1:.4f}")
+    print(QUANT_SILVER + f"N(d2) - Standard normal CDF: {Normal_d2:.4f}")
 
     Normal_negd2 = normal_distribution(-d2) 
     Normal_negd1 = normal_distribution(-d1)
@@ -217,10 +217,11 @@ def use_the_black_scholes():
 
     call_theta = (- (stock_price * normal_density(d1) * volatility) / (2 * math.sqrt(time_to_expiration))) - (risk_free_rate * strike_price * math.exp(-risk_free_rate * time_to_expiration) * Normal_d2)
     put_theta = (- (stock_price * normal_density(d1) * volatility) / (2 * math.sqrt(time_to_expiration))) + (risk_free_rate * strike_price * math.exp(-risk_free_rate * time_to_expiration) * Normal_negd2)
-    print(RUBY + f"Call Theta: {call_theta:.4f}")
-    print(RUBY + f"Put Theta: {put_theta:.4f}")
     call_daily_theta = call_theta / 365
     put_daily_theta = put_theta / 365
+
+    print(RUBY + f"Call Annual Theta: {call_theta:.4f}")
+    print(RUBY + f"Put Annual Theta: {put_theta:.4f}")
     print(RUBY + f"Call Daily Theta: {call_daily_theta:.4f}")
     print(RUBY + f"Put Daily Theta: {put_daily_theta:.4f}")
 
@@ -254,7 +255,7 @@ def use_the_black_scholes():
     print(GLOW_LILAC + "-" * 51)
     print(QUANT_SILVER + f"{'Delta':<17}{call_delta:>17.4f}{put_delta:>17.4f}")
     print(QUANT_SILVER + f"{'Gamma':<17}{gamma:>17.4f}{gamma:>17.4f}")
-    print(QUANT_SILVER + f"{'Theta':<17}{call_theta:>17.4f}{put_theta:>17.4f}")
+    print(QUANT_SILVER + f"{'Theta (Annual)':<17}{call_theta:>17.4f}{put_theta:>17.4f}")
     print(QUANT_SILVER + f"{'Vega (1%)':<17}{call_vega_1_percent:>17.4f}{put_vega_1_percent:>17.4f}")
     print(QUANT_SILVER + f"{'Rho (1%)':<17}{call_rho_1_percent:>17.4f}{put_rho_1_percent:>17.4f}")
     print(GLOW_LILAC + "-" * 51)
@@ -1032,11 +1033,11 @@ def d1_d2_matplotlib():
     # Main Title
     ax.text(0.5, 0.90, "d1 and d2 Formulae", fontsize=25, fontweight="bold", ha="center", va="center")
 
-    ax.text(0.5, 0.68, "Asset Distribution Adjuster (d1) ", fontsize=20, color="lime", ha="center", va="center")
-    ax.text(0.5, 0.52, f"$C = {latex_d1}$", fontsize=20, ha="center", va="center")
-    
-    ax.text(0.5, 0.30, "Put Option Price:", fontsize=20, color="gold", ha="center", va="center")
-    ax.text(0.5, 0.14, f"$P = {latex_d2}$", fontsize=20, ha="center", va="center")
+    ax.text(0.5, 0.68, "d1 Formula", fontsize=20, color="lime", ha="center", va="center")
+    ax.text(0.5, 0.52, f"$d_1 = {latex_d1}$", fontsize=16, ha="center", va="center")
+
+    ax.text(0.5, 0.30, "d2 Formula", fontsize=20, color="gold", ha="center", va="center")
+    ax.text(0.5, 0.14, f"$d_2 = {latex_d2}$", fontsize=16, ha="center", va="center")
 
     ax.axis("off")
     plt.tight_layout()
@@ -1048,7 +1049,7 @@ def delta_definition():
         print(Fore.BLUE + "Delta (Δ)")
         print("=" * 125)
         print(shimmer("What does it measure?", (102, 51, 153), (240, 190, 255)))
-        print("Delta measures how much an option's price changes for every $1 move in the underlying stock.")
+        print("Delta estimates how much an option's price changes for a small $1 move in the underlying stock, assuming other factors remain constant.")
         print("")
         print(shimmer("Standard Sign (When Buying / Long):", (102, 51, 153), (240, 190, 255)))
         print(MINT + "Call Option Sign : Positive (0 to +1.00)")
@@ -1076,8 +1077,11 @@ def gamma_definition():
         print(shimmer("Standard Sign (When Buying / Long):", (102, 51, 153), (240, 190, 255)))
         print(MINT +  "Call Option Sign : Positive")
         print(MINT +  "Put Option Sign  : Positive")
-        print("Note: Your Delta moves in your favor regardless of which direction the stock moves.")
-        print("Gains accelerate as the price moves your way, and losses decelerate as the price moves against you.")
+        print("Note: For a long option, positive Gamma means Delta increases as the stock price increases.")
+        print("For a long call, this makes Delta more positive.")
+        print("For a long put, this makes Delta less negative.")
+        print("Positive Gamma describes how Delta changes; it does not guarantee a profit.")
+        print("Selling (shorting) an option results in negative Gamma.")
         print("Selling (shorting) an option flips the sign, resulting in negative Gamma.")
         print("")
         print(shimmer("EXAMPLE FOR BUYING A CALL", (102, 51, 153), (240, 190, 255)))
@@ -1186,10 +1190,8 @@ def greeks_definition():
         print("")
         if option_greeks == "1":
             delta_definition()
-            call_put_matplotlib()
         elif option_greeks == "2":
             gamma_definition()
-            d1_d2_matplotlib()
         elif option_greeks == "3":
             theta_definition()
         elif option_greeks == "4":

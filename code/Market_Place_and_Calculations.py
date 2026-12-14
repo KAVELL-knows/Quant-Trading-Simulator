@@ -11,6 +11,7 @@ from portfolio import total_equity
 from trends import data_collected
 from market import predict_prices
 from Technical_Analysis import technical_analysis
+from volatility_solver import branch_implied_volatility
 
 
 def buy_stock():
@@ -110,7 +111,8 @@ def market_place_and_calculations():
         print("5. See next day stock prices")
         print("6. Perform a Technical Analysis")
         print("7. RCC Blackscholes Pricing model")
-        print("8. Return to Main Menu")
+        print("8. ")
+        print("9. Return to Main Menu")
         option = input("Please select your preferred option:")
         if option == "1":
             stock_price()
@@ -127,6 +129,8 @@ def market_place_and_calculations():
         elif option == "7":
             branch_blackscholes()
         elif option == "8":
+            branch_implied_volatility()
+        elif option == "9":
             return
         else:
             print("Invalid option. Please select a valid option.")

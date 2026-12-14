@@ -4,49 +4,61 @@ import matplotlib.pyplot as plt
 import yfinance as yf
 from datetime import datetime
 import pandas as pd
+from colorama import Fore, Back, Style
+from colours import *
+name = "Kavel"
 
 
 def volatility_solver_purpose():
-    print("PURPOSE")
+    print("=" * 125)
+    print(Fore.BLUE + "The purpose of the Implied Volatility Solver is as follows:")
+    print("=" * 125)
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "1. " + Style.RESET_ALL + "Implied Volatility - The volatility required for the theoretical Black Scholes option price to equal its current market price.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "2. " + Style.RESET_ALL + "Reverse Engineering - Unlike the standard Black Scholes model, which calculates an option price using known volatility, this solver works backwards using the observed market price.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "3. " + Style.RESET_ALL + "Market Expectations - Implied volatility provides insight into the market's expectations of future price fluctuations.")
     print("")
-    print("Implied volatility is the volatility value that makes the theoretical Black-Scholes option price equal to the observed market option price.")
-    print("")
-    print("Instead of calculating an option price from a known volatility, this program works backwards from the market price to estimate volatility.")
     print("")
 
 
 def volatility_solver_assumptions():
-    print("ASSUMPTIONS")
+    print("=" * 125)
+    print(Fore.BLUE + "Below are the Assumptions of the Implied Volatility Solver listed")
+    print("=" * 125)
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "1. " + Style.RESET_ALL + "European exercise style: Options can only be exercised on the exact expiration date, not before.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "2. " + Style.RESET_ALL + "Constant volatility and interest rates: Volatility and the risk-free rate remain steady over the life of the option.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "3. " + Style.RESET_ALL + "No dividends: The underlying stock does not pay out dividends during the option term.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "4. " + Style.RESET_ALL + "Frictionless market: There are no transaction costs or taxes, and buying/selling fractional shares is allowed.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "5. " + Style.RESET_ALL + "No arbitrage: The market operates without opportunities for risk-free profits under the model's assumptions.")
     print("")
-    print("1. The option can only be exercised at expiration, not before.")
-    print("2. No transaction costs or taxes.")
-    print("3. No arbitrage under the model's idealized market assumptions.")
-    print("4. The underlying asset can be traded continuously.")
-    print("5. Constant risk-free interest rate.")
-    print("6. Constant volatility.")
-    print("7. Continuously compounded stock returns are normally distributed, making future stock prices lognormally distributed.")
-    print("8. No dividends.")
+    print("")
+
 
 def volatility_solver_method():
-    print("METHOD: BISECTION")
+    print("=" * 125)
+    print(Fore.BLUE + "The Implied Volatility Solver uses the Bisection Method.")
+    print("=" * 125)
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "1. " + Style.RESET_ALL + "Initial Bounds - Establishes a lower and upper estimate for the possible implied volatility.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "2. " + Style.RESET_ALL + "Midpoint Calculation - Calculates the midpoint between the two volatility estimates.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "3. " + Style.RESET_ALL + "Theoretical Pricing - Substitutes the midpoint into the Black Scholes formula to calculate the theoretical option price.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "4. " + Style.RESET_ALL + "Price Comparison - Compares the theoretical option price with the observed market price.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "5. " + Style.RESET_ALL + "Interval Reduction - Narrows the volatility range depending on the difference between the two prices.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "6. " + Style.RESET_ALL + "Convergence - Repeats the process until the difference between the theoretical and market prices falls within the specified tolerance.")
     print("")
-    print("1. Establish lower and upper volatility estimates.")
-    print("2. Calculate the midpoint between the two estimates.")
-    print("3. Calculate the theoretical option price using that volatility.")
-    print("4. Compare the theoretical price with the observed market price.")
-    print("5. Narrow the volatility range according to the price difference.")
-    print("6. Repeat until the price difference is sufficiently small.")
+    print("")
+
 
 def volatility_solver_limitations():
-    print("LIMITATIONS")
+    print("=" * 125)
+    print(Fore.BLUE + "Below are the Limitations of the Implied Volatility Solver listed")
+    print("=" * 125)
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "1. " + Style.RESET_ALL + "Future Uncertainty - Implied volatility is an estimate derived from market prices and does not guarantee future volatility.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "2. " + Style.RESET_ALL + "Market Conditions - Observed option prices may be affected by bid-ask spreads, liquidity and market fluctuations.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "3. " + Style.RESET_ALL + "Model Assumptions - Actual financial markets may not satisfy all the assumptions of the Black Scholes model.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "4. " + Style.RESET_ALL + "Volatility Variation - Implied volatility can differ across strike prices and expiration dates.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "5. " + Style.RESET_ALL + "Dividend Exclusion - The solver does not account for dividends paid by the underlying stock.")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "6. " + Style.RESET_ALL + "Theoretical Bounds - Market prices outside the theoretical limits of the Black Scholes model cannot produce a valid implied volatility.")
     print("")
-    print("1. Implied volatility is an estimate, not a guarantee of future volatility.")
-    print("2. Market option prices may contain bid-ask spreads and pricing noise.")
-    print("3. Real markets may violate the model's assumptions.")
-    print("4. Volatility can vary with strike price and expiration date.")
-    print("5. This implementation does not account for dividends.")
-    print("6. A market price outside the model's theoretical bounds cannot produce a valid implied volatility under the specified assumptions.")
-
+    print("")
 
 def normal_distribution(x):
     return (1 + math.erf(x / math.sqrt(2))) / 2
@@ -139,12 +151,14 @@ try:
     implied_volatility = calculate_implied_volatility(stock_price, strike_price, time_to_expiration, risk_free_rate, market_option_price, option_type)
 
     print("")
-    print("-" * 20)
-    print("IMPLIED VOLATILITY RESULTS")
-    print("-" * 20)
-    print(f"Option Type: {option_type}")
-    print(f"Market Option Price: ${market_option_price:.2f}")
-    print(f"Implied Volatility: {implied_volatility:.2%}")
+    print("=" * 125)
+    print(Fore.BLUE + "IMPLIED VOLATILITY RESULTS")
+    print("=" * 125)
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "1. " + Style.RESET_ALL + f"Option Type: {option_type}")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "2. " + Style.RESET_ALL + f"Market Option Price: ${market_option_price:.2f}")
+    print(Style.BRIGHT + ELECTRIC_MAGENTA + "3. " + Style.RESET_ALL + f"Implied Volatility: {implied_volatility:.2%}")
+    print("")
+    print("")
 
     volatilities = []
     option_prices = []
@@ -170,21 +184,28 @@ try:
             implied_volatilities.append(volatility)
 
         except ValueError as error:
-            print(f"Strike ${current_strike_price}: {error}")
+            print(Fore.RED +  f"Strike ${current_strike_price}: {error}")
             implied_volatilities.append(None)
 
+
     print("")
-    print("-" * 40)
-    print("IMPLIED VOLATILITY BY STRIKE PRICE")
-    print("-" * 40)
+    print("=" * 125)
+    print(Fore.BLUE + "IMPLIED VOLATILITY BY STRIKE PRICE")
+    print("=" * 125)
 
     for i in range(len(strike_prices)):
         if implied_volatilities[i] is not None:
-            print(f"Strike Price: ${strike_prices[i]:.2f} | "
-                f"Implied Volatility: {implied_volatilities[i]:.2%}")
-
+            print(Style.BRIGHT + ELECTRIC_MAGENTA + f"{i + 1}. " + Style.RESET_ALL +
+                  f"Strike Price: ${strike_prices[i]:.2f} | "
+                  f"Implied Volatility: {implied_volatilities[i]:.2%}")
         else:
-            print(f"Strike Price: ${strike_prices[i]:.2f} | No valid result")
+            print(Style.BRIGHT + ELECTRIC_MAGENTA + f"{i + 1}. " + Style.RESET_ALL +
+                  f"Strike Price: ${strike_prices[i]:.2f} | No valid result")
+
+    print("")
+    print("")
+
+
 
     plt.figure()
     plt.plot(volatilities, option_prices, label="Black-Scholes Theoretical Price")
@@ -231,6 +252,17 @@ stock = yf.Ticker(symbol)
 expiration_dates = stock.options
 
 expiration_date = input("Enter an expiration date (eg. yyyy-mm-dd): ")
+available_expirations = stock.options
+
+if expiration_date not in available_expirations:
+    print(Fore.RED +  "\nInvalid expiration date!")
+    print("\nAvailable expiration dates:")
+
+    for date in available_expirations:
+        print(date)
+
+    raise SystemExit
+
 options_chain = stock.option_chain(expiration_date)
 
 calls = options_chain.calls
@@ -314,10 +346,10 @@ if not calls.empty:
         print(f"Implied Volatility: {call_implied_volatility:.2%}")
 
     except ValueError as error:
-        print(f"Could not calculate implied volatility: {error}")
+        print(Fore.RED + f"Could not calculate implied volatility: {error}")
 
 else:
-    print("No valid call contracts available.")
+    print(Fore.RED + "No valid call contracts available.")
 
 #calc contract for every call
 call_implied_volatilities = []
@@ -482,9 +514,9 @@ if not implied_volatility_surface.empty:
         plt.show()
 
     else:
-        print("Not enough valid contracts to create the 3D surface.")
+        print(Fore.RED + "Not enough valid contracts to create the 3D surface.")
 else:
-    print("No valid implied volatility data was collected.")
+    print(Fore.RED + "No valid implied volatility data was collected.")
 
 #im so confused now 
 original_contract_count = len(implied_volatility_surface)
@@ -567,3 +599,33 @@ plt.yticks(range(len(iv_heatmap_data.index)), iv_heatmap_data.index)
 
 plt.tight_layout()
 plt.show()
+
+
+def branch_implied_volatility():
+    while True:
+        print("=" * 125)
+        print(shimmer(f"Welcome to the Implied Volatility Solver {name}!", (184, 134, 11), (255, 250, 205)))
+        print("=" * 125)
+        print(Style.BRIGHT + ELECTRIC_MAGENTA + "1. " + Style.RESET_ALL + "What are the Assumptions of the Implied Volatility Solver?")
+        print(Style.BRIGHT + ELECTRIC_MAGENTA + "2. " + Style.RESET_ALL + "What is the purpose of the Implied Volality Solver")
+        print(Style.BRIGHT + ELECTRIC_MAGENTA + "3. " + Style.RESET_ALL + "What method is used to calculate the Implied Volatility")
+        print(Style.BRIGHT + ELECTRIC_MAGENTA + "4. " + Style.RESET_ALL + "What are the assumptions of the Implied Volality?")   
+        print(Style.BRIGHT + ELECTRIC_MAGENTA + "5. " + Style.RESET_ALL + "Calculate the Implied Volatility")
+        print(Style.BRIGHT + ELECTRIC_MAGENTA + "6. " + Style.RESET_ALL + "Return to the Main Menu")
+        option = input(Fore.GREEN + f"Please select your preferred option {name}: ")
+        print("")
+        print("")
+        if option == "1":
+            volatility_solver_assumptions()
+        elif option == "2":
+            volatility_solver_purpose()
+        elif option == "3":
+            volatility_solver_method()
+        elif option == "4":
+            volatility_solver_limitations()
+        elif option == "5":
+            calculate_implied_volatility(stock_price, strike_price, time_to_expiration, risk_free_rate, market_option_price, option_type)
+        elif option == "6":
+            return
+        else:
+            print(Fore.RED + "Invalid option. Please select a valid option.")
