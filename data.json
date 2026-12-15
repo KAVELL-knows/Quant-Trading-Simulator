@@ -472,5 +472,25 @@
         ],
         "User Name": "Kavel L",
         "Encrytion code": "GO7P"
+    },
+    "Apple Sauce": {
+        "Starting Balance": 1000.0,
+        "Current Cash": 1000.0,
+        "Portfolio Value": 0.0,
+        "Total Equity": 0.0,
+        "Current Holdings": {},
+        "Trade History": [],
+        "User Name": "Apple Sauce",
+        "Encrytion code": "TWQOZMU"
+    },
+    "Cookies": {
+        "Starting Balance": 100000000000.0,
+        "Current Cash": 100000000000.0,
+        "Portfolio Value": 0.0,
+        "Total Equity": 0.0,
+        "Current Holdings": {},
+        "Trade History": [],
+        "User Name": "Cookies",
+        "Encrytion code": "E22UQI#"
     }
 }
