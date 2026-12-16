@@ -111,7 +111,7 @@ def market_place_and_calculations():
         print("5. See next day stock prices")
         print("6. Perform a Technical Analysis")
         print("7. RCC Blackscholes Pricing model")
-        print("8. ")
+        print("8. Implied Volatility Framework")
         print("9. Return to Main Menu")
         option = input("Please select your preferred option:")
         if option == "1":

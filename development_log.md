@@ -3950,3 +3950,14 @@ Today I want to try to do out the entire IV section it out and create its loop.
 I created the new while loops and connect it to the main branch. I also added in the colour just like I did for the black scholes model. I did branches for the assumption, definition, limitations and calculations.
 
 The biggest problem I see right now is both the Black scholes and IV can be improved. They have weak SE, math and calculations. I could obviously be better. And these are issues I want to fix later down. I would like to start building the KL Kavel Pricing Model Tomorrow. 
+
+
+DAY 158
+14/12/2026
+
+Today, I finished the Implied Volatility that includes all the errors I was having running the code. I still can add colour.
+
+What I did was first fix the branching so that now you can access the IV form the market and calculations.
+After that, what I did was add in Value Errors and if statements incase poor inputts were enterred. This was done for the expiration dates and if the market option theoretical value is above or below. 
+
+
