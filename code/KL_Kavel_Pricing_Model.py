@@ -7,6 +7,8 @@ import colorama
 from colorama import Fore, Back, Style
 from colours import *
 name = "Kavel"
+import pandas as pd
+import os
 
 def Kl_pricing_model_assumptions():
     print("=" * 125)    
@@ -32,4 +34,43 @@ def how_the_kl_works():
     print("we are checking the frequnecy at which the price was currenly at this this time as well and what i did up or down")
     print("We are finding the probability that it will move up and trying to get it in low")
     print("look for reversals on the candel sticks")
-    
+
+
+
+def kl_kavel_calc():
+    kl_stock = input("What stock would you like to trade? ").upper().strip()
+    kl_days = int(input("How many trading days back do you want to utilize data from? (2 - 4 weeks is ideal): "))
+
+    file_path = os.path.join("saved_data", f"{kl_stock}.csv")
+
+    if os.path.exists(file_path):
+        stock_data = pd.read_csv(file_path)
+        stock_data = stock_data.sort_values("Date")
+        recent_data = stock_data.tail(kl_days)
+
+        highest_price = recent_data["High"].max()
+        lowest_price = recent_data["Low"].min()
+
+        q1 = recent_data["Close"].quantile(0.25)
+        q2 = recent_data["Close"].quantile(0.50)
+        q3 = recent_data["Close"].quantile(0.75)
+
+        mean_price = recent_data["Close"].mean()
+
+
+        print(f"\nStock: {kl_stock}")
+        print(f"Trading Days Analysed: {len(recent_data)}")
+
+        print("\nPRICE DISTRIBUTION")
+        print(f"Highest Price: ${highest_price:.2f}")
+        print(f"Q1: ${q1:.2f}")
+        print(f"Q2: ${q2:.2f}")
+        print(f"Q3: ${q3:.2f}")
+        print(f"Lowest Price: ${lowest_price:.2f}")
+        print(f"Mean: ${mean_price:.2f}")
+        print(f"Median: ${median_price:.2f}")
+
+    else:
+        print("Stock data not found. Please check the ticker symbol.")
+
+
