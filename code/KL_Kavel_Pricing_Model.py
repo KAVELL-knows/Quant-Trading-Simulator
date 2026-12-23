@@ -73,21 +73,57 @@ def kl_kavel_calc():
     else:
         print("Stock data not found. Please check the ticker symbol.")
 
+
+
 def kl_kavel_intraday_data():
+
     kl_stock = input("What stock would you like to analyse? ").upper().strip()
 
     try:
         stock = yf.Ticker(kl_stock)
+        end_date = pd.Timestamp.now(tz="America/New_York")
+        start_date = end_date - pd.Timedelta(days=30)
 
-        intraday_data = stock.history(period="7d", interval="1m", prepost=False, auto_adjust=False)
+        all_data = []
 
-        if intraday_data.empty:
-            print("No intraday data found. Please check the ticker symbol.")
+        current_start = start_date
+
+        while current_start < end_date:
+
+            current_end = min(current_start + pd.Timedelta(days=7), end_date)
+
+            print(f"\nRetrieving data from {current_start} to {current_end}")
+
+            intraday_data = stock.history(
+                start=current_start,
+                end=current_end,
+                interval="1m",
+                prepost=False,
+                auto_adjust=False
+            )
+
+            if not intraday_data.empty:
+                all_data.append(intraday_data)
+
+            current_start = current_end
+
+        if not all_data:
+            print("No intraday data found.")
             return
 
-        intraday_data = intraday_data.dropna(subset=["Open", "High", "Low", "Close"])
+        intraday_data = pd.concat(all_data)
 
-        print("=" * 125)
+        intraday_data = intraday_data[
+            ~intraday_data.index.duplicated(keep="first")
+        ]
+
+        intraday_data = intraday_data.sort_index()
+
+        intraday_data = intraday_data.dropna(
+            subset=["Open", "High", "Low", "Close"]
+        )
+
+        print("\n" + "=" * 125)
         print(f"KL KAVEL INTRADAY ANALYSIS: {kl_stock}")
         print("=" * 125)
 
@@ -102,6 +138,10 @@ def kl_kavel_intraday_data():
     except Exception as e:
         print(f"Could not retrieve stock data: {e}")
         return
+
+
+
+
 
 def kl_live_stock_data():
     try:
