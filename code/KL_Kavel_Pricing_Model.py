@@ -38,196 +38,88 @@ def how_the_kl_works():
     print("We are finding the probability that it will move up and trying to get it in low")
     print("look for reversals on the candel sticks")
 
+
 def kl_kavel_calc():
-    kl_stock = input("What stock would you like to trade? ").upper().strip()
-    kl_days = int(input("How many trading days back do you want to utilize data from? (2 - 4 weeks is ideal): "))
+    while True:
+        kl_stock = input("What stock would you like to analyse and monitor? ").upper().strip()
+        if not kl_stock:
+            print("Ticker cannot be empty. Please try again.")
+            continue
 
-    file_path = os.path.join("saved_data", f"{kl_stock}.csv")
-
-    if os.path.exists(file_path):
-        stock_data = pd.read_csv(file_path)
-        stock_data["Date"] = pd.to_datetime(stock_data["Date"])
-        stock_data = stock_data.sort_values("Date")
-
-        recent_data = stock_data.tail(kl_days)
-
-        highest_price = recent_data["High"].max()
-        lowest_price = recent_data["Low"].min()
-        midpoint = (highest_price + lowest_price) / 2
-
-        q1 = recent_data["Close"].quantile(0.25)
-        q2 = recent_data["Close"].quantile(0.50)
-        q3 = recent_data["Close"].quantile(0.75)
-
-        mean_price = recent_data["Close"].mean()
-
-        print(f"\nStock: {kl_stock}")
-        print(f"Trading Days Analysed: {len(recent_data)}")
-        print("\nPRICE DISTRIBUTION")
-        print(f"Highest Price: ${highest_price:.2f}")
-        print(f"Q1: ${q1:.2f}")
-        print(f"Q2: ${q2:.2f}")
-        print(f"Q3: ${q3:.2f}")
-        print(f"Lowest Price: ${lowest_price:.2f}")
-        print(f"Mean: ${mean_price:.2f}")
-    else:
-        print("Stock data not found. Please check the ticker symbol.")
-
-
-
-def kl_kavel_intraday_data():
-
-    kl_stock = input("What stock would you like to analyse? ").upper().strip()
-
-    try:
         stock = yf.Ticker(kl_stock)
-        end_date = pd.Timestamp.now(tz="America/New_York")
-        start_date = end_date - pd.Timedelta(days=30)
+        intraday_data = stock.history(period="30d", interval="5m", prepost=False, auto_adjust=False)
 
-        all_data = []
+        if intraday_data.empty:
+            print(f"No data found for {kl_stock}. Check the ticker symbol and try again.")
+            continue
+        break
 
-        current_start = start_date
+    intraday_data = intraday_data[~intraday_data.index.duplicated(keep="first")]
+    intraday_data = intraday_data.sort_index()
+    intraday_data = intraday_data.dropna(subset=["Open", "High", "Low", "Close"])
 
-        while current_start < end_date:
+    
+    intraday_data["Session_Date"] = intraday_data.index.date
+    daily_open = intraday_data.groupby("Session_Date")["Open"].transform("first")
+    for col in ["Open", "High", "Low", "Close"]:
+        intraday_data[f"{col}_Pct"] = ((intraday_data[col] - daily_open) / daily_open) * 100
 
-            current_end = min(current_start + pd.Timedelta(days=7), end_date)
+    daily_data = stock.history(period="30d", interval="1d", auto_adjust=False)
+    highest_price = daily_data["High"].max()
+    lowest_price = daily_data["Low"].min()
+    midpoint = (highest_price + lowest_price) / 2
+    q1 = daily_data["Close"].quantile(0.25)
+    q2 = daily_data["Close"].quantile(0.50)
+    q3 = daily_data["Close"].quantile(0.75)
+    mean_price = daily_data["Close"].mean()
 
-            print(f"\nRetrieving data from {current_start} to {current_end}")
-
-            intraday_data = stock.history(
-                start=current_start,
-                end=current_end,
-                interval="1m",
-                prepost=False,
-                auto_adjust=False
-            )
-
-            if not intraday_data.empty:
-                all_data.append(intraday_data)
-
-            current_start = current_end
-
-        if not all_data:
-            print("No intraday data found.")
-            return
-
-        intraday_data = pd.concat(all_data)
-
-        intraday_data = intraday_data[
-            ~intraday_data.index.duplicated(keep="first")
-        ]
-
-        intraday_data = intraday_data.sort_index()
-
-        intraday_data = intraday_data.dropna(
-            subset=["Open", "High", "Low", "Close"]
-        )
-
-        print("\n" + "=" * 125)
-        print(f"KL KAVEL INTRADAY ANALYSIS: {kl_stock}")
-        print("=" * 125)
-
-        print(f"Total observations: {len(intraday_data)}")
-        print(f"Trading sessions: {intraday_data.index.normalize().nunique()}")
-
-        print("\nLATEST AVAILABLE DATA")
-        print(intraday_data.tail(10))
-
-        return intraday_data
-
-    except Exception as e:
-        print(f"Could not retrieve stock data: {e}")
-        return
+    print("\n" + "=" * 100)
+    print(f"KL KAVEL 30-DAY SUMMARY: {kl_stock} ({len(daily_data)} Trading Days | {len(intraday_data)} 5-Min Bars)")
+    print("=" * 100)
+    print(f"Highest Price : ${highest_price:.2f}")
+    print(f"Q3 (75%)      : ${q3:.2f}")
+    print(f"Median (Q2)   : ${q2:.2f}")
+    print(f"Mean Close    : ${mean_price:.2f}")
+    print(f"Midpoint      : ${midpoint:.2f}")
+    print(f"Q1 (25%)      : ${q1:.2f}")
+    print(f"Lowest Price  : ${lowest_price:.2f}")
 
 
+    print("\n" + "=" * 100)
+    print("KL KAVEL INTRADAY TIME-OF-DAY STATISTICS (% CHANGE FROM DAILY OPEN)")
+    print("=" * 100)
 
+    grouped = intraday_data.groupby(intraday_data.index.strftime("%H:%M"))["Close_Pct"]
+    intraday_stats = pd.DataFrame({
+        "Mean_%": grouped.mean(),
+        "Median_%": grouped.median(),
+        "Q1_%": grouped.quantile(0.25),
+        "Q3_%": grouped.quantile(0.75),
+        "Max_%": grouped.max(),
+        "Min_%": grouped.min(),
+    })
+    intraday_stats["Midpoint_%"] = (intraday_stats["Max_%"] + intraday_stats["Min_%"]) / 2
+    print(intraday_stats.round(2).head(15))
 
+    print("\n" + "=" * 100)
+    print(f"STARTING LIVE MONITORING FOR {kl_stock} (Press CTRL + C to stop)")
+    print("=" * 100)
 
-def kl_live_stock_data():
     try:
         while True:
-            kl_stock = input("What stock would you like to monitor? ").upper().strip()
-            if not kl_stock:
-                print("Ticker cannot be empty. Please try again.")
-                continue
-
-            stock = yf.Ticker(kl_stock)
-
             try:
                 live_data = stock.history(period="1d", interval="1m")
-                if live_data.empty:
-                    print(f"No data found for '{kl_stock}' (invalid ticker or market closed). Please enter another ticker.")
-                    continue
+                if not live_data.empty:
+                    current_price = live_data["Close"].iloc[-1]
+                    latest_time = live_data.index[-1]
+                    print(f"[{latest_time}] {kl_stock} Latest Price: ${current_price:.2f}")
+                else:
+                    print(f"No new data for {kl_stock}. Retrying in 60 seconds...")
             except Exception as e:
-                print(f"Could not connect or fetch '{kl_stock}' ({e}). Please try again.")
-                continue
-
-            print(f"Starting live monitoring for {kl_stock}...")
-            print("Press CTRL + C to stop monitoring.")
-
-            while True:
-                try:
-                    live_data = stock.history(period="1d", interval="1m")
-
-                    if not live_data.empty:
-                        current_price = live_data["Close"].iloc[-1]
-                        latest_time = live_data.index[-1]
-
-                        print(f"Stock: {kl_stock}")
-                        print(f"Latest Available Price: ${current_price:.2f}")
-                        print(f"Last Recorded Time: {latest_time}")
-                    else:
-                        print(f"No new data for {kl_stock}. Retrying in 60 seconds...\n")
-
-                except Exception as e:
-                    print(f"Temporary connection error: {e}. Retrying in 60 seconds...\n")
-
-                time.sleep(60)
-
+                print(f"Temporary connection error: {e}. Retrying in 60 seconds...")
+            time.sleep(60)
     except KeyboardInterrupt:
-        print("Live monitoring stopped.")
+        print("\nLive monitoring stopped.")
 
 
-
-def kl_kavel_intraday_statistics():
-
-    intraday_data = kl_kavel_intraday_data()
-    if intraday_data is None or intraday_data.empty:
-        print("No data available for statistical analysis.")
-        return
-
-    price_columns = ["Open", "High", "Low", "Close"]
-
-    statistics = {}
-
-    for price_column in price_columns:
-
-        grouped_data = intraday_data.groupby(intraday_data.index.strftime("%H:%M"))[price_column]
-
-        statistics[price_column] = pd.DataFrame({
-            "Mean": grouped_data.mean(),
-            "Median": grouped_data.median(),
-            "Q1": grouped_data.quantile(0.25),
-            "Q2": grouped_data.quantile(0.50),
-            "Q3": grouped_data.quantile(0.75),
-            "Highest": grouped_data.max(),
-            "Lowest": grouped_data.min(),
-        })
-
-        statistics[price_column]["Midpoint"] = (statistics[price_column]["Highest"] + statistics[price_column]["Lowest"]) / 2
-
-    print("=" * 125)
-    print("KL KAVEL PRICING MODEL - STATISTICAL ANALYSIS")
-    print("=" * 125)
-
-    for price_column in price_columns:
-
-        print(f"{price_column.upper()} PRICE STATISTICS")
-        print("-" * 125)
-
-        print(statistics[price_column].round(2).head(15))
-
-    return statistics
-
-
-kl_kavel_intraday_statistics()
+kl_kavel_calc()

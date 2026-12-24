@@ -4,7 +4,7 @@ import yfinance as yf
 import numpy as np
 
 stocks = ["GME","MPWR", "CLS", "AXON", "TSLA", "PNRG", "AAPL", "MSFT", "NVDA", "ADBE", "AMD", "ORCL", "WLFC", "GOOG", "PLTR", "AVGO", "CVNA", "POWL", "SPOT", "LULU", "HUBS", "ASML", "CRM",
-          "WIX", "WING", "TDG", "RBLX", "DUO", "ORLY", "COST", "SONY", "JPM", "V", "LLY", "CVS", "SBUX", "AMZN", "META"]
+          "WIX", "WING", "TDG", "RBLX", "DUO", "ORLY", "COST", "SONY", "JPM", "V", "LLY", "CVS", "SBUX", "AMZN", "META", "NFLX", "MRVL", "STX", "LITE", "IBM"]
 
 for symbol in stocks:
     stock = yf.Ticker(symbol)
