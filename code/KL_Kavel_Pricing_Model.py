@@ -61,6 +61,7 @@ def kl_kavel_calc():
     
     intraday_data["Session_Date"] = intraday_data.index.date
     daily_open = intraday_data.groupby("Session_Date")["Open"].transform("first")
+
     for col in ["Open", "High", "Low", "Close"]:
         intraday_data[f"{col}_Pct"] = ((intraday_data[col] - daily_open) / daily_open) * 100
 
@@ -98,6 +99,7 @@ def kl_kavel_calc():
         "Max_%": grouped.max(),
         "Min_%": grouped.min(),
     })
+
     intraday_stats["Midpoint_%"] = (intraday_stats["Max_%"] + intraday_stats["Min_%"]) / 2
     print(intraday_stats.round(2).head(15))
 
@@ -123,3 +125,28 @@ def kl_kavel_calc():
 
 
 kl_kavel_calc()
+
+
+stock = 0
+kl_stock = 7
+try:
+        while True:
+            try:
+                live_data = stock.history(period="1d", interval="1m")
+                if not live_data.empty:
+                    current_price = live_data["Close"].iloc[-1]
+                    latest_time = live_data.index[-1]
+                    print(f"[{latest_time}] {kl_stock} Latest Price: ${current_price:.2f}")
+                else:
+                    print(f"No new data for {kl_stock}. Retrying in 60 seconds...")
+            except Exception as e:
+                print(f"Temporary connection error: {e}. Retrying in 60 seconds...")
+            time.sleep(60)
+except KeyboardInterrupt:
+        print("Live monitoring stopped.")
+
+
+#risk section 
+
+risk_percent = input("How much money are you willing to lose?")
+
