@@ -223,3 +223,112 @@ def kl_kavel_calc():
 
 
 kl_kavel_calc()
+
+
+
+
+
+
+
+
+
+
+
+
+#1520D. Same Differences
+t = int(input())
+for _ in range(t):
+    n = int(input())
+    a = list(map(int, input().split()))
+    count = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            if j - i == a[j] - a[i]:
+                count += 1 
+    print(count)
+
+
+#1520D. Same Differences
+t = int(input())
+for _ in range(t):
+    n = int(input())
+    a = list(map(int, input().split()))
+    
+    freq = {}
+    count = 0
+    
+    for i in range(n):
+        diff = a[i] - i
+        if diff in freq:
+            count += freq[diff]
+            freq[diff] += 1
+        else:
+            freq[diff] = 1
+            
+    print(count)
+
+
+
+
+#80A. Panoramix's Prediction
+n, m = map(int, input().split())
+
+next_prime = 0
+
+for num in range(n + 1, 55):
+    is_prime = True
+
+    for i in range(2, num):
+        if num % i == 0:
+            is_prime = False
+            break
+    
+    if is_prime:
+        next_prime = num
+        break
+
+if next_prime == m:
+    print("YES")
+else:
+    print("NO")
+
+
+
+
+
+
+
+
+#Mock CCC '22 Contest 2 J4 - Hockey Bracket
+N, S = map(int, input().split())
+
+num_groups = N // S
+groups = []
+
+for _ in range(num_groups):
+    groups.append(list(map(int, input().split())))
+
+points = [0] * (N + 1)
+total_matches = num_groups * (S * (S - 1) // 2)
+
+for _ in range(total_matches):
+    a, b, res = input().split()
+    a = int(a)
+    b = int(b)
+    
+    if res == 'W':
+        points[a] += 3
+    elif res == 'L':
+        points[b] += 3
+    elif res == 'T':
+        points[a] += 1
+        points[b] += 1
+
+K = int(input())
+
+ans = []
+for group in groups:
+    group.sort(key=lambda x: (-points[x], x))
+    ans.append(str(group[K - 1]))
+
+print(" ".join(ans))
