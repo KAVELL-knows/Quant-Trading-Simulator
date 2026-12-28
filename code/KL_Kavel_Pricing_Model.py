@@ -69,6 +69,91 @@ def kl_kavel_calc():
 
     daily_data = stock.history(period="30d", interval="1d", auto_adjust=False)
 
+
+    # DAILY PRICE MOVEMENT ANALYSIS
+    print("\n" + "=" * 100)
+    print(f"KL KAVEL DAILY PRICE MOVEMENT ANALYSIS: {kl_stock}")
+    print("=" * 100)
+
+    daily_data["Previous Close"] = daily_data["Close"].shift(1)
+    daily_data["Opening Gap %"] = ((daily_data["Open"] - daily_data["Previous Close"]) / daily_data["Previous Close"]) * 100
+    daily_data["Daily Movement $"] = daily_data["Close"] - daily_data["Open"]
+    daily_data["Daily Movement %"] = ((daily_data["Close"] - daily_data["Open"]) / daily_data["Open"]) * 100
+
+    daily_data["Daily Range $"] = daily_data["High"] - daily_data["Low"]
+    daily_data["Daily Range %"] = ((daily_data["High"] - daily_data["Low"]) / daily_data["Open"]) * 100
+
+    daily_data["Opening Direction"] = "Unchanged"
+    daily_data.loc[daily_data["Opening Gap %"] > 0, "Opening Direction"] = "Green"
+    daily_data.loc[daily_data["Opening Gap %"] < 0, "Opening Direction"] = "Red"
+
+    daily_data["Closing Direction"] = "Unchanged"
+    daily_data.loc[daily_data["Daily Movement %"] > 0, "Closing Direction"] = "Green"
+    daily_data.loc[daily_data["Daily Movement %"] < 0, "Closing Direction"] = "Red"
+
+
+    opening_green = (daily_data["Opening Direction"] == "Green").sum()
+    opening_red = (daily_data["Opening Direction"] == "Red").sum()
+
+    closing_green = (daily_data["Closing Direction"] == "Green").sum()
+    closing_red = (daily_data["Closing Direction"] == "Red").sum()
+
+    green_to_green = ((daily_data["Opening Direction"] == "Green") & (daily_data["Closing Direction"] == "Green")).sum()
+    green_to_red = ((daily_data["Opening Direction"] == "Green") & (daily_data["Closing Direction"] == "Red")).sum()
+
+    red_to_green = ((daily_data["Opening Direction"] == "Red") &(daily_data["Closing Direction"] == "Green")).sum()
+    red_to_red = ((daily_data["Opening Direction"] == "Red") & (daily_data["Closing Direction"] == "Red")).sum()
+
+    # Display daily movement statistics
+    print("\nOPENING PRICE STATISTICS")
+    print("-" * 100)
+
+    print(f"Opening Green Days : {opening_green}")
+    print(f"Opening Red Days   : {opening_red}")
+
+    print("\nCLOSING PRICE STATISTICS (COMPARED TO OPEN)")
+    print("-" * 100)
+
+    print(f"Finished Green : {closing_green}")
+    print(f"Finished Red   : {closing_red}")
+
+    print("\nOPENING DIRECTION VS CLOSING DIRECTION")
+    print("-" * 100)
+
+    print(f"Opened Green -> Finished Green : {green_to_green}")
+    print(f"Opened Green -> Finished Red   : {green_to_red}")
+    print(f"Opened Red   -> Finished Green : {red_to_green}")
+    print(f"Opened Red   -> Finished Red   : {red_to_red}")
+
+    print("\nAVERAGE DAILY PRICE MOVEMENTS")
+    print("-" * 100)
+
+    print(f"Average Opening Gap: {daily_data['Opening Gap %'].mean():.2f}%")
+    print(f"Average Daily Movement: {daily_data['Daily Movement %'].mean():.2f}%")
+    print(f"Average Dollar Movement: ${daily_data['Daily Movement $'].mean():.2f}")
+    print(f"Average Daily Trading Range: ${daily_data['Daily Range $'].mean():.2f}")
+
+    # Display individual trading day results
+
+    print("\nINDIVIDUAL DAILY MOVEMENT BREAKDOWN")
+    print("-" * 100)
+
+    print(daily_data[
+        [
+            "Previous Close",
+            "Open",
+            "High",
+            "Low",
+            "Close",
+            "Opening Gap %",
+            "Daily Movement $",
+            "Daily Movement %",
+            "Closing Direction"
+        ]
+    ].round(2).to_string())
+
+
+
     highest_price = daily_data["High"].max()
     lowest_price = daily_data["Low"].min()
     midpoint = (highest_price + lowest_price) / 2
@@ -233,102 +318,3 @@ kl_kavel_calc()
 
 
 
-
-
-#1520D. Same Differences
-t = int(input())
-for _ in range(t):
-    n = int(input())
-    a = list(map(int, input().split()))
-    count = 0
-    for i in range(n):
-        for j in range(i + 1, n):
-            if j - i == a[j] - a[i]:
-                count += 1 
-    print(count)
-
-
-#1520D. Same Differences
-t = int(input())
-for _ in range(t):
-    n = int(input())
-    a = list(map(int, input().split()))
-    
-    freq = {}
-    count = 0
-    
-    for i in range(n):
-        diff = a[i] - i
-        if diff in freq:
-            count += freq[diff]
-            freq[diff] += 1
-        else:
-            freq[diff] = 1
-            
-    print(count)
-
-
-
-
-#80A. Panoramix's Prediction
-n, m = map(int, input().split())
-
-next_prime = 0
-
-for num in range(n + 1, 55):
-    is_prime = True
-
-    for i in range(2, num):
-        if num % i == 0:
-            is_prime = False
-            break
-    
-    if is_prime:
-        next_prime = num
-        break
-
-if next_prime == m:
-    print("YES")
-else:
-    print("NO")
-
-
-
-
-
-
-
-
-#Mock CCC '22 Contest 2 J4 - Hockey Bracket
-N, S = map(int, input().split())
-
-num_groups = N // S
-groups = []
-
-for _ in range(num_groups):
-    groups.append(list(map(int, input().split())))
-
-points = [0] * (N + 1)
-total_matches = num_groups * (S * (S - 1) // 2)
-
-for _ in range(total_matches):
-    a, b, res = input().split()
-    a = int(a)
-    b = int(b)
-    
-    if res == 'W':
-        points[a] += 3
-    elif res == 'L':
-        points[b] += 3
-    elif res == 'T':
-        points[a] += 1
-        points[b] += 1
-
-K = int(input())
-
-ans = []
-for group in groups:
-    group.sort(key=lambda x: (-points[x], x))
-    ans.append(str(group[K - 1]))
-
-print(" ".join(ans))
