@@ -316,5 +316,22 @@ kl_kavel_calc()
 
 
 
+#CCC '19 J1 - Winning Score
 
+a1 = int(input())
+a2 = int(input())
+a3 = int(input())
+b1 = int(input())
+b2 = int(input())
+b3 = int(input())
+
+apples = (a1 * 3) + (a2 * 2) + a3
+bananas = (b1 * 3) + (b2 * 2) + b3
+
+if apples > bananas:
+    print("A")
+elif bananas > apples:
+    print("B")
+else:
+    print("T")
 

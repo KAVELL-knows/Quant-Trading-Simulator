@@ -22,7 +22,7 @@ The next thing I did was in Visual Studio, under Python, by using the simple cod
 
 So the code was 
 print("Hello, Waterloo!")
-print("My name is Kaveri.")
+print("My name is Kavel.")
 print("Today I officially started my coding journey.")
 print("Future goal: Computer Science + Mathematics.")
 
@@ -3943,7 +3943,7 @@ I has to be broken up just like the Black Scholes  Model
 
 
 DAY 157
-13/12/2026
+14/12/2026
 
 Today I want to try to do out the entire IV section it out and create its loop. 
 
@@ -3953,7 +3953,7 @@ The biggest problem I see right now is both the Black scholes and IV can be impr
 
 
 DAY 158
-14/12/2026
+15/12/2026
 
 Today, I finished the Implied Volatility that includes all the errors I was having running the code. I still can add colour.
 
@@ -3961,3 +3961,407 @@ What I did was first fix the branching so that now you can access the IV form th
 After that, what I did was add in Value Errors and if statements incase poor inputts were enterred. This was done for the expiration dates and if the market option theoretical value is above or below. 
 
 
+DAY 159
+16/12/2026
+
+Today, I began to work on the KL Kavel Pricing Model. I started by estabilishing assumptions limitatations on overal how I intend to do calculations using my model. 
+
+I am still congregating my ideas for this model but atleast I did write some code and I have a stronger idea of what I would like to implement into this model. 
+
+DAY 160
+17/12/2026
+
+Brain storm first. 
+What are some parameters I would like to set and work on:
+
+1. High, Low, Midpoint, Q1, Q2, Q3. 
+2. Volatility from the Black Scholes model perhaps can be used to check the potential
+3. Days Green, Days red
+4. Risk assesment. How much are you willing to lose. 
+5. Estimate on how much cash we are going for. 
+
+inputs: 
+1. How many days back are we analyzing
+2. Risk. How much are you willing to lose.
+3. How much you want to pay for the stock. 
+
+
+Okay so what I did today, was input the stock.
+I did calculate the mean highest, lowest, q1, q2 and q3 bt what I realized was this is for days. I dont wnat to do that we are doing this for the live market updating every minute over the course of days.  
+
+Tomorrow I need to make it suited to the live market to update every minute. 
+Improvement: I should print the current price. 
+
+DAY 161
+18/12/2026
+
+Today, I tried to develop a way to analyze data from the live stocks for every 60 seconds. 
+
+I first created a function which would ask the user to input the name of the stock that they would like the enter. 
+
+that stock's Ticker symbol is retrieved from the yfinance library. 
+
+in the live data we are going to the stock's history and retrieving data for 1 day divided into  1 minute intervals. 
+
+live_data = stock.history(period="1d", interval="1m")
+
+if the data does not exist then we say that the current price would be the price at which the mrket closed and also the latest time would the last time we have as well. 
+            
+if not live_data.empty:
+    current_price = live_data["Close"].iloc[-1]
+    latest_time = live_data.index[-1]
+
+time.sleep(60) - this makes it so that the program makes a request every 60 seconds. 
+
+if the CTRL + C is enterred then the program stops. 
+
+except KeyboardInterrupt:
+    print("Live monitoring stopped.")
+
+This is just an ideas right now and I am trying to understanf it better. Tomorrow I will try to improve it. 
+
+
+DAY 162
+19/12/2026
+
+Continuing on my journey to olpment the live updated real time data. I want to improve what I created yesterday. At the moment I can't test it out because it is currently weekend. 
+
+
+What did was I made it so that if the ticker you enterred does not exist, it tells you that it does not exist. 
+
+and then reprompts. 
+
+try:
+    while True:
+        kl_stock = input("What stock would you like to monitor? ").upper().strip()
+        if not kl_stock:
+            print("Ticker cannot be empty. Please try again.")
+            continue
+
+I also did this for getting the live data.
+
+try:
+    live_data = stock.history(period="1d", interval="1m")
+    if live_data.empty:
+        print(f"No data found for '{kl_stock}' (invalid ticker or market closed). Please enter another ticker.")
+    continue
+    except Exception as e:
+        print(f"Could not connect or fetch '{kl_stock}' ({e}). Please try again.")
+    continue
+
+
+To end of the day, I did a sketch of what I would want the potential graph to look like., and did more analysis on how I would like the trades to be executed. 
+
+
+DAY 163
+20/12/2026
+
+Today I accessed the 1 minute data from the stocks and I seems to work. What I am noticing is that yahoo only allows 1 minute to be accessed for the last 7 days.
+
+
+1m (1-Minute)
+Last 30 calendar days	Roughly 20–22 trading days; must be fetched in 7-day chunks per request.
+
+SO far I did it for 1 chunch but tomorrow I want to improve on this. In terms of my progress, I used pandas to do Columns for the Mean Median Quartiles Highest Lowest and Midpoint. 
+
+
+I am thinking again based on the idea we can do a bar graph with how to market open and closes each day aand plot and try to gt an expected and we buy below the average, below the Q2 based on how much expected there is once the price reaches so much the trade is shut off. 
+
+DAY 164
+21/12/2026
+
+Today, I did multiple requests to get data for over 1 month.
+
+To make it easier I used data across the period of 1 month and 5 minute interval 
+
+My code now looks like thi safter I began to tie everything together. 
+
+def kl_kavel_calc():
+    while True:
+        kl_stock = input("What stock would you like to analyse and monitor? ").upper().strip()
+        if not kl_stock:
+            print("Ticker cannot be empty. Please try again.")
+            continue
+
+        stock = yf.Ticker(kl_stock)
+        intraday_data = stock.history(period="30d", interval="5m", prepost=False, auto_adjust=False)
+
+        if intraday_data.empty:
+            print(f"No data found for {kl_stock}. Check the ticker symbol and try again.")
+            continue
+        break
+
+To remove any dusplicated data from swaying the data I used
+
+    intraday_data = intraday_data[~intraday_data.index.duplicated(keep="first")]
+
+I also ensured that the data was sorted by date
+    intraday_data = intraday_data.sort_index()
+
+The columns whose data i recorded are
+    intraday_data = intraday_data.dropna(subset=["Open", "High", "Low", "Close"])
+
+    
+    intraday_data["Session_Date"] = intraday_data.index.date
+    daily_open = intraday_data.groupby("Session_Date")["Open"].transform("first")
+    for col in ["Open", "High", "Low", "Close"]:
+        intraday_data[f"{col}_Pct"] = ((intraday_data[col] - daily_open) / daily_open) * 100
+
+
+DAY 164
+22/12/2026
+
+Today I continued finishing up the funciton for the calc
+
+   daily_data = stock.history(period="30d", interval="1d", auto_adjust=False)
+    highest_price = daily_data["High"].max()
+    lowest_price = daily_data["Low"].min()
+    midpoint = (highest_price + lowest_price) / 2
+    q1 = daily_data["Close"].quantile(0.25)
+    q2 = daily_data["Close"].quantile(0.50)
+    q3 = daily_data["Close"].quantile(0.75)
+    mean_price = daily_data["Close"].mean()
+
+
+    print("\n" + "=" * 100)
+    print("KL KAVEL INTRADAY TIME-OF-DAY STATISTICS (% CHANGE FROM DAILY OPEN)")
+    print("=" * 100)
+
+    grouped = intraday_data.groupby(intraday_data.index.strftime("%H:%M"))["Close_Pct"]
+    intraday_stats = pd.DataFrame({
+        "Mean_%": grouped.mean(),
+        "Median_%": grouped.median(),
+        "Q1_%": grouped.quantile(0.25),
+        "Q3_%": grouped.quantile(0.75),
+        "Max_%": grouped.max(),
+        "Min_%": grouped.min(),
+    })
+    intraday_stats["Midpoint_%"] = (intraday_stats["Max_%"] + intraday_stats["Min_%"]) / 2
+    print(intraday_stats.round(2).head(15))
+
+    print("\n" + "=" * 100)
+    print(f"STARTING LIVE MONITORING FOR {kl_stock} (Press CTRL + C to stop)")
+    print("=" * 100)
+
+    try:
+        while True:
+            try:
+                live_data = stock.history(period="1d", interval="1m")
+                if not live_data.empty:
+                    current_price = live_data["Close"].iloc[-1]
+                    latest_time = live_data.index[-1]
+                    print(f"[{latest_time}] {kl_stock} Latest Price: ${current_price:.2f}")
+                else:
+                    print(f"No new data for {kl_stock}. Retrying in 60 seconds...")
+            except Exception as e:
+                print(f"Temporary connection error: {e}. Retrying in 60 seconds...")
+            time.sleep(60)
+    except KeyboardInterrupt:
+        print("\nLive monitoring stopped.")
+
+DAY 164
+23/12/2026
+
+I want to start the risk section of it today and im thinking you choose how much money are you willing to lose. 
+
+
+So here is what I did
+
+I prompted to enter the price you would like to make each purchase at
+
+while True:
+    try:
+        purchase_price = float(input("What price did you purchase each share at? $"))
+
+        if purchase_price <= 0:
+            print("Purchase price must be greater than zero.")
+            continue
+
+        break
+    except ValueError:
+        print("Please enter a valid numerical price.")
+
+
+i prompted the numbr of shares purchased
+
+while True:
+    try:
+        number_of_shares = int(input("How many shares did you purchase? "))
+
+        if number_of_shares <= 0:
+            print("Number of shares must be greater than zero.")
+            continue
+
+        break
+    except ValueError:
+        print("Please enter a valid whole number.")
+
+total_investment = purchase_price * number_of_shares
+
+
+while True:
+    try:
+        maximum_loss = float(input("How much money are you willing to lose? $"))
+
+        if maximum_loss <= 0 or maximum_loss >= total_investment:
+            print("Loss must be greater than zero and less than your investment.")
+            continue
+
+        break
+    except ValueError:
+        print("Please enter a valid numerical amount.")
+
+
+I then gave a pirce and percentage for the stop loss. 
+
+loss_per_share = maximum_loss / number_of_shares
+
+stop_loss_price = purchase_price - loss_per_share
+
+stop_loss_percentage = (maximum_loss / total_investment) * 100
+
+
+DAY 165
+
+24/12/2026
+
+Today, I continued developing the risk assessment section of the KL Kavel Pricing Model.
+
+My objective was to allow the user to determine how much money they are willing to lose on a particular stock position. I wanted the model to use this information to calculate a stop-loss price.
+
+I first calculated the total investment by multiplying the purchase price of each share by the number of shares purchased.
+
+total_investment = purchase_price * number_of_shares
+
+I then prompted the user to enter the maximum amount of money that they would be willing to lose. I included validation to ensure that the amount entered was greater than zero and less than the total investment.
+
+Once the maximum loss was established, I calculated:
+
+Loss per share: The maximum amount that can be lost on each individual share.
+Stop-loss price: The price at which the position reaches the user's maximum acceptable loss.
+Stop-loss percentage: The percentage of the original investment that the user is willing to risk.
+
+loss_per_share = maximum_loss / number_of_shares
+
+stop_loss_price = purchase_price - loss_per_share
+
+stop_loss_percentage = (maximum_loss / total_investment) * 100
+
+Next objective is to connect these calculations to the live market monitoring section so that the program can continuously monitor the stock price and alert the user when it reaches their stop-loss price.
+
+DAY 166
+25/12/2026
+
+Today, I continued working on the connection between the risk assessment calculations and the live stock monitoring section.
+
+I wanted the model to do more than simply calculate a stop-loss price. I wanted it to compare the current market price against the stop-loss price that was calculated earlier.
+
+The program retrieves the latest available stock data using yfinance and checks the most recent closing price.
+
+live_data = stock.history(period="1d", interval="1m")
+
+If the data is available, the program retrieves the latest price and compares it against the stop-loss price.
+
+current_price = live_data["Close"].iloc[-1]
+
+if current_price <= stop_loss_price:
+    current_loss = (purchase_price - current_price) * number_of_shares
+
+If the current price reaches or falls below the stop-loss price, the program prints an alert and calculates the current loss on the position.
+
+This means that the risk management section is now connected to the live monitoring functionality.
+
+One important distinction I need to consider is that the program currently generates an alert rather than automatically executing a sale. The actual selling price could also differ from the calculated stop-loss price due to market movements.
+
+My next objective is to improve the daily green and red analysis so that I can identify how frequently a stock opens positively or negatively and how it subsequently performs throughout the trading session.
+
+DAY 167
+
+26/12/2026
+
+Today, I began developing a daily green and red market analysis section.
+
+I wanted to investigate two separate aspects of a stock's daily performance:
+
+Whether the stock opens higher or lower than the previous trading day's closing price.
+
+Whether the stock finishes the trading session higher or lower than its opening price.
+
+I used pandas to retrieve the previous day's closing price by shifting the Close column down by one row.
+
+daily_data["Previous Close"] = daily_data["Close"].shift(1)
+
+I then calculated the opening gap percentage:
+
+daily_data["Opening Gap %"] = ((daily_data["Open"] - daily_data["Previous Close"]) / daily_data["Previous Close"]) * 100
+
+I also calculated the daily movement in both dollars and percentages:
+
+daily_data["Daily Movement $"] = (daily_data["Close"] - daily_data["Open"])
+
+daily_data["Daily Movement %"] = ((daily_data["Close"] - daily_data["Open"]) / daily_data["Open"]) * 100
+
+I then introduced conditional statements to classify the opening and closing movements as Green, Red or Unchanged.The distinction is important because a stock can open positively but finish negatively, or open negatively and recover before the market closes.
+
+DAY 168
+27/12/2026
+
+Today, I continued developing the green and red analysis by introducing counts for the different opening and closing combinations.
+
+I wanted to identify four possible outcomes:
+
+1. Green to Green: The stock opens higher than the previous close and finishes above its opening price.
+2. Green to Red: The stock opens higher than the previous close but finishes below its opening price.
+3. Red to Green: The stock opens lower than the previous close but finishes above its opening price.
+4. Red to Red: The stock opens lower than the previous close and finishes below its opening price.
+
+I used pandas to count the number of occurrences of each combination.
+
+This gives me a way to analyse whether a stock tends to maintain its positive opening movement or reverse during the trading session.
+
+I also included calculations for:
+
+Average opening gap percentage.
+
+Average daily movement percentage.
+
+Average daily movement in dollars.
+
+Average daily trading range.
+
+The daily trading range is calculated using the difference between the High and Low prices.
+
+daily_data["Daily Range $"] = (
+    daily_data["High"] - daily_data["Low"]
+)
+
+daily_data["Daily Range %"] = (
+    (daily_data["High"] - daily_data["Low"])
+    / daily_data["Open"]
+) * 100
+
+This gives me additional information about how much the stock moves during each trading session.
+
+My next objective is to improve the presentation of these statistics and eventually investigate the probability of a stock finishing green or red based on how it opened.
+
+DAY 169
+
+28/12/2026
+
+Today, I continued refining the KL Kavel Pricing Model and reviewing the green and red analysis.
+
+I encountered a KeyError when attempting to classify the opening direction of the stock.
+
+The issue was caused by an inconsistency in the column name. I had originally created a column called "Opening Gap %" but later attempted to access "Opening Gap_%".
+
+I corrected the references so that they matched the original column name.
+
+This was a useful debugging exercise because it reminded me that pandas column names must match exactly, including spaces and underscores.
+
+I am now able to distinguish between the stock's opening direction and its closing direction using the historical daily data.
+
+An important next step is to calculate conditional probabilities from the four possible outcomes. For example, I want to determine the percentage of days that a stock finishes green when it initially opens green.
+
+DAY 169
+
+29/12/2026
