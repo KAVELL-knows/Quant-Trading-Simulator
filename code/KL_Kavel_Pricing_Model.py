@@ -11,6 +11,8 @@ import pandas as pd
 import os
 import yfinance as yf
 import time
+import matplotlib.pyplot as plt
+from matplotlib.patches import Rectangle
 
 
 def Kl_pricing_model_assumptions():
@@ -44,9 +46,23 @@ def kl_kavel_calc():
     while True:
         kl_stock = input("What stock would you like to analyse and monitor? ").upper().strip()
 
+
         if not kl_stock:
             print("Ticker cannot be empty. Please try again.")
             continue
+        while True:
+            try:
+                analysis_days = int(input("How many days of stock data would you like to analyse? "))
+
+                if analysis_days <= 0 or analysis_days > 60:
+                    print("Please enter a number between 1 and 60.")
+                    continue
+
+                break
+
+            except ValueError:
+                print("Please enter a valid whole number.")
+
 
         stock = yf.Ticker(kl_stock)
         intraday_data = stock.history(period="30d", interval="5m", prepost=False, auto_adjust=False)
@@ -67,8 +83,7 @@ def kl_kavel_calc():
     for col in ["Open", "High", "Low", "Close"]:
         intraday_data[f"{col}_Pct"] = ((intraday_data[col] - daily_open) / daily_open) * 100
 
-    daily_data = stock.history(period="30d", interval="1d", auto_adjust=False)
-
+    daily_data = stock.history(period=f"{analysis_days}d", interval="1d", auto_adjust=False)
 
     # DAILY PRICE MOVEMENT ANALYSIS
     print("\n" + "=" * 100)
@@ -161,6 +176,79 @@ def kl_kavel_calc():
     q2 = daily_data["Close"].quantile(0.50)
     q3 = daily_data["Close"].quantile(0.75)
     mean_price = daily_data["Close"].mean()
+
+    print("\nGenerating KL Kavel Candlestick Graph...")
+
+    # Create the figure
+    fig, ax = plt.subplots(figsize=(16, 9))
+
+    # Give each trading day an x-axis position
+    x_positions = range(len(daily_data))
+
+    # Draw the candlesticks
+    for i, (date, row) in enumerate(daily_data.iterrows()):
+
+        opening_price = row["Open"]
+        closing_price = row["Close"]
+        highest = row["High"]
+        lowest = row["Low"]
+
+        # Determine whether the candle is Green or Red
+        if closing_price > opening_price:
+            candle_colour = "green"
+
+        elif closing_price < opening_price:
+            candle_colour = "red"
+
+        else:
+            candle_colour = "grey"
+
+        # Draw the high-low wick
+        ax.vlines(i,lowest, highest, color=candle_colour, linewidth=1.5)
+
+        # Calculate the candle body
+        body_bottom = min(opening_price, closing_price)
+        body_height = abs(closing_price - opening_price)
+
+        # Draw the candle body
+        if body_height == 0:
+            ax.hlines(opening_price, i - 0.3, i + 0.3, color=candle_colour, linewidth=2)
+
+        else:
+            candle = Rectangle((i - 0.3, body_bottom), 0.6, body_height, facecolor=candle_colour, edgecolor=candle_colour)
+            ax.add_patch(candle)
+
+    # STATISTICAL REFERENCE LINES
+
+    ax.axhline(highest_price, color="darkgreen", linestyle="--", label=f"Highest: ${highest_price:.2f}")
+    ax.axhline(lowest_price, color="darkred", linestyle="--", label=f"Lowest: ${lowest_price:.2f}")
+
+    ax.axhline(q1, color="orange", linestyle=":", label=f"Q1: ${q1:.2f}")
+    ax.axhline(q2, color="blue", linestyle="--", label=f"Q2 (Median): ${q2:.2f}")
+
+    ax.axhline(q3, color="purple", linestyle=":", label=f"Q3: ${q3:.2f}")
+    ax.axhline(mean_price, color="black", linestyle="-.", label=f"Mean: ${mean_price:.2f}")
+
+    ax.axhline(midpoint, color="brown", linestyle="--", label=f"Midpoint: ${midpoint:.2f}")
+
+    # GRAPH LABELS AND FORMATTING
+    ax.set_title(f"KL KAVEL STOCK ANALYSIS: {kl_stock}", fontsize=16)
+    ax.set_xlabel("Trading Date")
+    ax.set_ylabel("Stock Price ($)")
+
+    # Display selected dates on the x-axis
+    step = max(1, len(daily_data) // 10)
+
+    selected_positions = list(x_positions)[::step]
+
+    ax.set_xticks(selected_positions)
+    ax.set_xticklabels(daily_data.index.strftime("%Y-%m-%d")[::step], rotation=45, ha="right")
+    ax.grid(True, alpha=0.3)
+
+    ax.legend(loc="upper left", bbox_to_anchor=(1.02, 1))
+
+    plt.tight_layout()
+    plt.show()
 
     print("\n" + "=" * 100)
     print(f"KL KAVEL 30-DAY SUMMARY: {kl_stock} ({len(daily_data)} Trading Days | {len(intraday_data)} 5-Min Bars)")
@@ -314,24 +402,4 @@ kl_kavel_calc()
 
 
 
-
-
-#CCC '19 J1 - Winning Score
-
-a1 = int(input())
-a2 = int(input())
-a3 = int(input())
-b1 = int(input())
-b2 = int(input())
-b3 = int(input())
-
-apples = (a1 * 3) + (a2 * 2) + a3
-bananas = (b1 * 3) + (b2 * 2) + b3
-
-if apples > bananas:
-    print("A")
-elif bananas > apples:
-    print("B")
-else:
-    print("T")
 
