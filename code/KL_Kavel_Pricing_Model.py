@@ -400,6 +400,33 @@ kl_kavel_calc()
 
 
 
+#BSSPC '21 J3 - Magic Paint Gun Cartridges
+row, column = list(map(int, input().split()))
+red = 0 
+yellow = 0
+blue = 0
+
+red_group = {"R", "O", "P", "B"}
+yellow_group = {"Y", "O", "G", "B"}
+blue_group = {"U", "G", "P", "B"}
+
+for col in range(column):
+    rows = list(input())
+    rows.append(".")
+    for r in range(row):
+        if  rows[r] in red_group and rows[r+1] not in red_group:
+            red += 1
+    for y in range(row):
+        if rows[y] in yellow_group and rows[y+1] not in yellow_group:
+            yellow += 1 
+    for b in range(row):
+        if rows[b] in blue_group and rows[b+1] not in blue_group:
+            blue += 1
+
+print(red, yellow, blue)
+
+
+
 
 
 
